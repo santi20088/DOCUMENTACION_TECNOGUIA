@@ -1,0 +1,3115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TecnoGuía – Documentación de requisitos, casos de uso e historias de usuario</title>
+<meta name="description" content="Documentación completa de TecnoGuía: requisitos, casos de uso, historias de usuario, evidencia real y diagramas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14233b; --muted:#52617a; --blue:#1c5fb8; --blue-d:#12407f; --blue-soft:#e4eefb;
+  --org:#f28a1e; --org-d:#b34700; --org-soft:#fff1e0; --line:#d5dce8; --card:#ffffff; --bg:#f4f7fc;
+  --green:#1f7a4d; --red:#b3261e; --blue-fill:#1c5fb8; --green-fill:#1f7a4d; --red-fill:#b3261e; --mu:#cfd8e6; --shadow:0 1px 2px rgba(20,35,59,.06),0 8px 24px rgba(20,35,59,.07);
+  --ok-bg:#e1f3e8; --ok-fg:#14532d; --mid-bg:#fff0dc; --mid-fg:#7a2e00; --no-bg:#fde8e6; --no-fg:#8a1c15; --info-bg:#e4eefb; --info-fg:#12407f;
+  --font:"Atkinson Hyperlegible",system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ink:#e8eef9; --muted:#a9b6cc; --blue:#7fb2ff; --blue-d:#a9ccff; --blue-soft:#172c4b;
+    --org:#f28a1e; --org-d:#ffa24a; --org-soft:#3a2410; --line:#2a3b58; --card:#121f35; --bg:#0d1626;
+    --green:#4cc38a; --red:#ff8a80; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --ok-bg:#12382a; --ok-fg:#9be3be; --mid-bg:#3a2a10; --mid-fg:#ffc680; --no-bg:#43201d; --no-fg:#ffb4ab; --info-bg:#172c4b; --info-fg:#a9ccff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+    --ink:#e8eef9; --muted:#a9b6cc; --blue:#7fb2ff; --blue-d:#a9ccff; --blue-soft:#172c4b;
+    --org:#f28a1e; --org-d:#ffa24a; --org-soft:#3a2410; --line:#2a3b58; --card:#121f35; --bg:#0d1626;
+    --green:#4cc38a; --red:#ff8a80; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    --ok-bg:#12382a; --ok-fg:#9be3be; --mid-bg:#3a2a10; --mid-fg:#ffc680; --no-bg:#43201d; --no-fg:#ffb4ab; --info-bg:#172c4b; --info-fg:#a9ccff;
+    color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 var(--font);-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--org);outline-offset:2px;border-radius:6px}
+
+/* barra superior */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 20px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;font-size:1.1rem}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--blue),#0f3a78);display:grid;place-items:center;position:relative}
+.logo::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--org);position:absolute;right:-3px;top:-3px;border:2px solid var(--card)}
+.logo svg{width:20px;height:20px}
+.search{flex:1;max-width:460px;margin-left:auto;position:relative}
+.search input{width:100%;font:inherit;font-size:.95rem;padding:9px 14px 9px 38px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.iconbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-width:44px;height:44px;font:inherit;font-size:.9rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px}
+.iconbtn:hover{border-color:var(--blue)}
+#menubtn{display:none}
+
+/* portada */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 500px at 85% -10%,#2a76d6 0%,transparent 60%),linear-gradient(135deg,#0c2347 0%,#12407f 60%,#1c5fb8 100%);padding:56px 20px 70px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:380px;height:380px;right:-90px;bottom:-170px;background:var(--org);opacity:.95}
+.hero::after{width:180px;height:180px;right:230px;bottom:-90px;background:#fff;opacity:.09}
+.hero-in{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.08;margin:0 0 16px;max-width:860px;letter-spacing:-.01em}
+.hero h1 span{color:#ffc27a}
+.hero p.lead{font-size:1.15rem;max-width:760px;margin:0 0 26px;color:#e4eefb}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.hero .meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:.92rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px;min-height:48px}
+.btn.primary{background:var(--org);color:#14233b}
+.btn.primary:hover{background:#ffa24a}
+.btn.ghost{border:2px solid rgba(255,255,255,.6);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+/* cifras */
+.stats{max-width:1180px;margin:-46px auto 0;padding:0 20px;position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;box-shadow:var(--shadow);border-top:5px solid var(--blue)}
+.stat:nth-child(2){border-top-color:var(--org)}
+.stat:nth-child(4){border-top-color:var(--org)}
+.stat b{display:block;font-size:2.3rem;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.stat span{display:block;color:var(--muted);font-size:.95rem;margin-top:6px}
+.stat small{display:block;color:var(--muted);font-size:.78rem;margin-top:8px;opacity:.9}
+
+/* estructura */
+.layout{max-width:1180px;margin:34px auto 0;padding:0 20px 80px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:34px;align-items:start}
+.side{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;padding:16px 8px 16px 0}
+.side h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px 12px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li.l1>a{font-weight:700;margin-top:8px}
+.side li.l1>ul{margin-bottom:6px}
+.side a{display:block;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.35;padding:7px 12px;border-left:3px solid transparent;border-radius:0 8px 8px 0}
+.side li ul a{padding-left:26px;color:var(--muted);font-size:.86rem}
+.side a:hover{background:var(--blue-soft)}
+.side a.active{border-left-color:var(--org);background:var(--blue-soft);color:var(--blue-d);font-weight:700}
+main{min-width:0}
+
+/* contenido */
+main h1{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.15;margin:64px 0 18px;padding:0 0 12px;border-bottom:4px solid var(--org);color:var(--ink);letter-spacing:-.01em}
+main h1:first-child{margin-top:0}
+main h2{font-size:1.5rem;line-height:1.25;margin:44px 0 12px;color:var(--blue-d);display:flex;gap:12px;align-items:flex-start}
+main h2::before{content:"";flex:none;width:8px;height:1.2em;border-radius:4px;background:var(--org);margin-top:.12em}
+main h3{font-size:1.2rem;margin:30px 0 8px;color:var(--blue)}
+main p,main li{max-width:78ch}
+main ul,main ol{padding-left:1.4em}
+main li{margin:.3em 0}
+main li::marker{color:var(--org-d)}
+main strong{color:var(--ink)}
+code{font:.85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--blue-soft);color:var(--blue-d);padding:2px 6px;border-radius:6px}
+
+/* tablas */
+.tablewrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.93rem;line-height:1.5}
+th{position:sticky;top:0;background:var(--blue);color:#fff;text-align:left;padding:12px 14px;font-size:.84rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+:root[data-theme="dark"] th{color:#0d1626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) th{color:#0d1626}}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--blue-soft) 45%,transparent)}
+tbody tr:hover td{background:var(--blue-soft)}
+td.code{font-weight:700;white-space:nowrap;color:var(--blue-d)}
+td:first-child{min-width:74px}
+td:nth-child(2){min-width:240px}
+@media (max-width:560px){td:nth-child(2){min-width:200px}}
+.badge,.chip{display:inline-block;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.badge.mid{background:var(--mid-bg);color:var(--mid-fg)}
+.badge.no{background:var(--no-bg);color:var(--no-fg)}
+.badge.info{background:var(--info-bg);color:var(--info-fg)}
+.chip.must{background:var(--blue);color:#fff}
+:root[data-theme="dark"] .chip.must{color:#0d1626}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.must{color:#0d1626}}
+.chip.should{background:var(--org);color:#14233b}
+.chip.could{background:var(--line);color:var(--ink)}
+
+/* figuras */
+figure.diagram{margin:26px 0 32px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 12px;box-shadow:var(--shadow)}
+figure.diagram svg{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+figure.diagram figcaption{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--muted);font-size:.9rem;text-align:center}
+figure.diagram svg .t{fill:var(--ink);font:500 15px var(--font)}figure.diagram svg .tb{fill:var(--ink);font:700 15px var(--font)}figure.diagram svg .tm{fill:var(--muted);font:400 13px var(--font)}figure.diagram svg .ts{fill:var(--muted);font:400 12px var(--font)}figure.diagram svg .th{fill:var(--ink);font:800 17px var(--font)}figure.diagram svg .tw{fill:#fff;font:700 15px var(--font)}figure.diagram svg .tbig{fill:var(--ink);font:800 26px var(--font)}figure.diagram svg .c{text-anchor:middle}figure.diagram svg .e{text-anchor:end}figure.diagram svg .box{fill:var(--card);stroke:var(--line);stroke-width:1.5}figure.diagram svg .bl{fill:var(--blue-fill);stroke:none}figure.diagram svg .bls{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1.5}figure.diagram svg .or{fill:var(--org);stroke:none}figure.diagram svg .ors{fill:var(--org-soft);stroke:var(--org-d);stroke-width:1.5}figure.diagram svg .gr{fill:var(--green-fill);stroke:none}figure.diagram svg .rd{fill:var(--red-fill);stroke:none}figure.diagram svg .mu{fill:var(--mu);stroke:none}figure.diagram svg .ln{stroke:var(--muted);stroke-width:1.6;fill:none}figure.diagram svg .lnb{stroke:var(--blue);stroke-width:2;fill:none}figure.diagram svg .dash{stroke:var(--org-d);stroke-width:2;stroke-dasharray:7 5;fill:none}figure.diagram svg .grid{stroke:var(--line);stroke-width:1}figure.diagram svg .otext{fill:#14233b;font:700 15px var(--font)}
+
+
+/* casos de uso e historias */
+.story{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:6px 22px 14px;margin:18px 0;box-shadow:var(--shadow)}
+.story h3{margin:14px 0 6px}
+.story ul,.story ol{margin:6px 0}
+.story.hide,.hide{display:none}
+tr.hide{display:none}
+
+/* avisos */
+main p strong:first-child{color:var(--ink)}
+blockquote{margin:18px 0;padding:12px 18px;border-left:5px solid var(--org);background:var(--org-soft);border-radius:0 12px 12px 0}
+
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:28px 20px 50px;font-size:.9rem}
+#top{position:fixed;right:18px;bottom:18px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1020px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .layout{grid-template-columns:1fr}
+  .side{position:fixed;inset:60px 0 0 0;z-index:45;background:var(--card);padding:16px 20px;max-height:none;transform:translateX(-102%);transition:transform .22s}
+  .side.open{transform:none}
+  #menubtn{display:inline-flex}
+  .brand span.t{display:none}
+}
+@media (max-width:560px){
+  .lbl{display:none}
+  .iconbtn{padding:0 12px}
+  body{font-size:17px}
+  .hero{padding:40px 16px 64px}
+  .stats{padding:0 16px;gap:12px}
+  .stat b{font-size:1.8rem}
+  .layout{padding:0 16px 60px}
+  figure.diagram{padding:10px 8px 8px;border-radius:14px;margin-left:-6px;margin-right:-6px;overflow-x:auto}
+  figure.diagram svg{min-width:640px}
+  figure.diagram figcaption{position:sticky;left:0}
+  .story{padding:4px 16px 12px}
+  .topbar{padding:8px 12px}
+}
+@media print{
+  .topbar,.side,#top,.search,.hero .actions{display:none!important}
+  body{background:#fff;color:#000;font-size:11pt}
+  .layout{display:block}
+  .hero{background:#12407f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .stats{margin-top:12px}
+  figure,.story,.tablewrap,tr{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn" id="menubtn" aria-label="Abrir índice" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">Índice</span></button>
+  <a class="brand" href="#inicio" aria-label="TecnoGuía, inicio">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H4z"/><path d="M9 19h6M12 15v4"/></svg></span>
+    <span class="t">TecnoGuía</span>
+  </a>
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Buscar RF-16, quiz, SMS…" aria-label="Buscar en los requisitos, casos de uso e historias">
+  </label>
+  <button class="iconbtn" id="theme" aria-label="Cambiar entre modo claro y oscuro"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/></svg><span class="lbl">Tema</span></button>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-in">
+    <span class="eyebrow">Documentación · Versión 4.1 final</span>
+    <h1>TecnoGuía: <span>requisitos, casos de uso e historias de usuario</span></h1>
+    <p class="lead">Plataforma web de alfabetización digital para adultos mayores: aprender redes sociales con ayuda guiada, voz y protección contra estafas. Esta versión suma datos reales de fuentes oficiales y diagramas del sistema.</p>
+    <div class="meta"><span>1 de diciembre de 2026</span><span>React + FastAPI</span><span>Metodología en Cascada</span><span>Paleta naranja y azul</span></div>
+    <div class="actions">
+      <a class="btn primary" href="#evidencia-real-que-respalda-el-proyecto">Ver la evidencia real →</a>
+      <a class="btn ghost" href="#diagramas-del-sistema">Ir a los diagramas</a>
+      <a class="btn ghost" href="TecnoGuia_Documentacion_Completa.docx" download>Descargar Word</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="Cifras clave">
+  <div class="stat"><b>63,7 %</b><span>de las personas de 60+ no usa internet; el 60,5 % de ellas dice «no sé usarlo»</span><small>DANE, ECV 2020</small></div>
+  <div class="stat"><b>17,5 %</b><span>de los colombianos tendrá 60 años o más en 2030 (9,74 millones)</span><small>DANE, proyecciones</small></div>
+  <div class="stat"><b>64.628</b><span>denuncias por estafas en línea en Colombia durante 2025</span><small>Centro Cibernético Policial</small></div>
+  <div class="stat"><b>53 de 66</b><span>requisitos funcionales ya implementados (80 %) · 29 RNF · 21 CU · 30 HU</span><small>Calculado de este documento</small></div>
+</section>
+
+<div class="layout">
+  <nav class="side" id="side" aria-label="Índice del documento">
+    <h2>Contenido</h2>
+    <ul><li class="l1"><a href="#contexto-del-proyecto-propuesta">Contexto del proyecto (propuesta)</a><ul><li><a href="#introducción-de-tecnoguía">Introducción de TecnoGuía</a></li><li><a href="#descripción-del-problema">Descripción del problema</a></li><li><a href="#evidencia-real-que-respalda-el-proyecto">Evidencia real que respalda el proyecto</a></li><li><a href="#objetivos">Objetivos</a></li><li><a href="#alcance-del-proyecto">Alcance del proyecto</a></li><li><a href="#actores-de-tecnoguía">Actores de TecnoGuía</a></li><li><a href="#requisitos-adicionales-derivados-de-la-propuesta">Requisitos adicionales derivados de la propuesta</a></li><li><a href="#diferencias-entre-la-propuesta-y-el-código-actual">Diferencias entre la propuesta y el código actual</a></li></ul></li><li class="l1"><a href="#introducción-técnica">1. Introducción técnica</a><ul><li><a href="#propósito">1.1 Propósito</a></li><li><a href="#alcance-del-producto">1.2 Alcance del producto</a></li><li><a href="#tecnologías">1.3 Tecnologías</a></li><li><a href="#actores">1.4 Actores</a></li><li><a href="#convenciones">1.5 Convenciones</a></li></ul></li><li class="l1"><a href="#requisitos-funcionales">2. Requisitos funcionales</a><ul><li><a href="#cuenta-y-acceso">2.1 Cuenta y acceso</a></li><li><a href="#tutoriales">2.2 Tutoriales</a></li><li><a href="#quiz">2.3 Quiz</a></li><li><a href="#seguridad-y-ayuda-diaria">2.4 Seguridad y ayuda diaria</a></li><li><a href="#administración">2.5 Administración</a></li><li><a href="#datos-y-operación">2.6 Datos y operación</a></li></ul></li><li class="l1"><a href="#requisitos-no-funcionales">3. Requisitos no funcionales</a><ul></ul></li><li class="l1"><a href="#casos-de-uso">4. Casos de uso</a><ul><li><a href="#lista-de-casos-de-uso">4.1 Lista de casos de uso</a></li><li><a href="#descripción-detallada">4.2 Descripción detallada</a></li></ul></li><li class="l1"><a href="#historias-de-usuario">5. Historias de usuario</a><ul><li><a href="#épica-1-acceso-a-la-plataforma">Épica 1 – Acceso a la plataforma</a></li><li><a href="#épica-2-aprender-con-tutoriales">Épica 2 – Aprender con tutoriales</a></li><li><a href="#épica-3-quiz-de-redes-sociales">Épica 3 – Quiz de redes sociales</a></li><li><a href="#épica-4-seguridad-y-ayuda-diaria">Épica 4 – Seguridad y ayuda diaria</a></li><li><a href="#épica-5-administración">Épica 5 – Administración</a></li></ul></li><li class="l1"><a href="#matriz-de-trazabilidad">6. Matriz de trazabilidad</a><ul></ul></li><li class="l1"><a href="#hallazgos-técnicos-para-el-equipo">7. Hallazgos técnicos para el equipo</a><ul></ul></li><li class="l1"><a href="#diagramas-del-sistema">8. Diagramas del sistema</a><ul><li><a href="#arquitectura-cliente-servidor">8.1 Arquitectura cliente-servidor</a></li><li><a href="#casos-de-uso-por-módulo">8.2 Casos de uso por módulo</a></li><li><a href="#modelo-de-datos">8.3 Modelo de datos</a></li><li><a href="#secuencia-recuperar-la-contraseña-con-código-sms">8.4 Secuencia: recuperar la contraseña con código SMS</a></li><li><a href="#fases-de-la-metodología-en-cascada">8.5 Fases de la metodología en Cascada</a></li><li><a href="#estado-de-los-requisitos-funcionales">8.6 Estado de los requisitos funcionales</a></li></ul></li><li class="l1"><a href="#fuentes-y-notas-de-verificación">9. Fuentes y notas de verificación</a><ul><li><a href="#fuentes-consultadas">9.1 Fuentes consultadas</a></li><li><a href="#notas-de-verificación">9.2 Notas de verificación</a></li></ul></li></ul>
+  </nav>
+  <main id="main">
+
+<h1 id="contexto-del-proyecto-propuesta">Contexto del proyecto (propuesta)</h1>
+<p>Esta parte recoge el planteamiento original de TecnoGuía: quiénes son sus actores, qué problema resuelve y qué objetivos y alcance se definieron. Las secciones 1 a 7 desarrollan ese planteamiento en requisitos, casos de uso e historias.</p>
+<h2 id="introducción-de-tecnoguía">Introducción de TecnoGuía</h2>
+<p>TecnoGuía es una plataforma web inclusiva que cierra la brecha digital en adultos mayores, transformando su interacción con internet en una experiencia guiada, segura y autónoma. Mediante asistencia por Inteligencia Artificial (TecnoIA), ciberseguridad preventiva y validaciones de aprendizaje, la plataforma evita frustraciones cognitivas y riesgos cibernéticos. El proyecto contempla su despliegue público en la nube de Google, garantizando alta disponibilidad y accesibilidad.</p>
+<h2 id="descripción-del-problema">Descripción del problema</h2>
+<p>Las interfaces digitales actuales son demasiado complejas para los adultos mayores, lo que genera aislamiento y los expone a fraudes. Ante esto, se necesita un entorno seguro que simplifique la tecnología y garantice un aprendizaje sin frustraciones.</p>
+<p><strong>Pregunta problema:</strong> ¿Cómo reducir la brecha digital y prevenir el fraude en adultos mayores mediante una plataforma web de asistencia guiada?</p>
+<h2 id="evidencia-real-que-respalda-el-proyecto">Evidencia real que respalda el proyecto</h2>
+<p>Esta sección reúne datos verificables de fuentes oficiales (DANE, Centro Cibernético de la Policía Nacional, FBI IC3, W3C y Google Cloud) para comprobar que el problema que atiende TecnoGuía existe y que las decisiones de diseño tienen sustento. Cada cifra indica su año y su fuente; las fuentes completas están en la sección 9. Cuando no se encontró un dato más reciente o más específico, se dice de forma explícita.</p>
+<h3 id="un-grupo-grande-y-que-crece">Un grupo grande y que crece</h3>
+<figure class="diagram" id="fig-poblacion">
+<svg aria-labelledby="tPoblaciónde60añosomá dPoblaciónde60añosomá" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 350" xmlns="http://www.w3.org/2000/svg"><title id="tPoblaciónde60añosomá">Población de 60 años o más en Colombia</title><desc id="dPoblaciónde60añosomá">En 2021 había 7,1 millones de personas de 60 años o más, 13,9 % de la población. Para 2030 se proyectan 9,74 millones, 17,5 %.</desc><defs><marker id="arPoblaciónde60añosomá" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbPoblaciónde60añosomá" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><line class="grid" x1="40" x2="520" y1="300" y2="300"></line><rect class="bl" height="173.75" rx="8" width="150" x="80" y="126.25"></rect><text class="tbig c" x="155" y="98.25">13,9 %</text><text class="tm c" x="155" y="118.25">7,1 millones de personas</text><text class="tb c" x="155" y="322">2021</text><rect class="or" height="218.75" rx="8" width="150" x="320" y="81.25"></rect><text class="tbig c" x="395" y="53.25">17,5 %</text><text class="tm c" x="395" y="73.25">9,74 millones de personas</text><text class="tb c" x="395" y="322">2030 (proyección)</text><text class="t" x="552" y="150">De cada 100 colombianos,</text><text class="t" x="552" y="172">cerca de 17 tendrán 60 años</text><text class="t" x="552" y="194">o más hacia 2030.</text><text class="ts" x="552" y="232">Fuente: DANE, proyecciones</text><text class="ts" x="552" y="248">basadas en el CNPV 2018.</text></svg>
+<figcaption>Figura 1. Población de 60 años o más en Colombia (DANE).</figcaption>
+</figure>
+<ul>
+<li>En 2021 había <strong>7,1 millones</strong> de personas de 60 años o más, el <strong>13,9 %</strong> de la población colombiana (DANE, proyecciones basadas en el Censo 2018).</li>
+<li>Para 2030 el DANE proyecta <strong>9.739.701</strong> personas mayores, el <strong>17,5 %</strong> del total.</li>
+<li>En 2020, el <strong>13,1 %</strong> de las mujeres y el <strong>12,6 %</strong> de los hombres de 60 años o más no sabía leer ni escribir (DANE, ECV 2020).</li>
+</ul>
+<p><strong>Qué significa para TecnoGuía:</strong> el público objetivo ya es de millones de personas y aumentará; además, una parte no lee con fluidez. Por eso la plataforma necesita lectura en voz alta, órdenes de voz y frases cortas (RF-16, RF-17, RNF-03, RNF-05).</p>
+<h3 id="la-brecha-digital">La brecha digital</h3>
+<figure class="diagram" id="fig-uso">
+<svg aria-labelledby="tUsodeinternetenColom dUsodeinternetenColom" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 246" xmlns="http://www.w3.org/2000/svg"><title id="tUsodeinternetenColom">Uso de internet en Colombia (%)</title><desc id="dUsodeinternetenColom">Barras: 79,3 % de personas de 5 años o más usó internet en 2024; 84,6 % en cabeceras; 61,7 % en centros poblados y rural disperso; 36,3 % de las personas de 60 años o más en 2020.</desc><defs><marker id="arUsodeinternetenColom" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbUsodeinternetenColom" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><line class="grid" x1="310.0" x2="310.0" y1="12" y2="190"></line><line class="grid" x1="410.0" x2="410.0" y1="12" y2="190"></line><line class="grid" x1="510.0" x2="510.0" y1="12" y2="190"></line><line class="grid" x1="610.0" x2="610.0" y1="12" y2="190"></line><line class="grid" x1="710.0" x2="710.0" y1="12" y2="190"></line><text class="t e" x="290" y="25">Personas de 5 años o más · 2024 ·</text><text class="t e" x="290" y="42">total nacional</text><rect class="bl" height="26" rx="6" width="317.2" x="310" y="16"></rect><text class="tb" x="635.2" y="35">79,3 %</text><text class="t e" x="290" y="79">Cabeceras municipales · 2024</text><rect class="bl" height="26" rx="6" width="338.4" x="310" y="62"></rect><text class="tb" x="656.4" y="81">84,6 %</text><text class="t e" x="290" y="117">Centros poblados y rural disperso ·</text><text class="t e" x="290" y="134">2024</text><rect class="bl" height="26" rx="6" width="246.8" x="310" y="108"></rect><text class="tb" x="564.8" y="127">61,7 %</text><text class="t e" x="290" y="171">Personas de 60 años o más · 2020</text><rect class="or" height="26" rx="6" width="145.2" x="310" y="154"></rect><text class="tb" x="463.2" y="173">36,3 %</text><text class="ts" x="16" y="216">Fuentes: DANE, ENTIC Hogares 2024 (boletín, p. 14) y ECV 2020 (Nota estadística personas mayores, 2022).</text></svg>
+<figcaption>Figura 2. Uso de internet en Colombia: total, zonas y personas mayores.</figcaption>
+</figure>
+<figure class="diagram" id="fig-hogares">
+<svg aria-labelledby="tHogaresconconexiónai dHogaresconconexiónai" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 200" xmlns="http://www.w3.org/2000/svg"><title id="tHogaresconconexiónai">Hogares con conexión a internet en Colombia (2024)</title><desc id="dHogaresconconexiónai">65,6 % de los hogares tenía internet en 2024: 72,5 % en cabeceras y 41,9 % en centros poblados y rural disperso.</desc><defs><marker id="arHogaresconconexiónai" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbHogaresconconexiónai" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><line class="grid" x1="280.0" x2="280.0" y1="12" y2="144"></line><line class="grid" x1="387.5" x2="387.5" y1="12" y2="144"></line><line class="grid" x1="495.0" x2="495.0" y1="12" y2="144"></line><line class="grid" x1="602.5" x2="602.5" y1="12" y2="144"></line><line class="grid" x1="710.0" x2="710.0" y1="12" y2="144"></line><text class="t e" x="260" y="33">Total nacional</text><rect class="bl" height="26" rx="6" width="282.08" x="280" y="16"></rect><text class="tb" x="570.0799999999999" y="35">65,6 %</text><text class="t e" x="260" y="79">Cabeceras municipales</text><rect class="bl" height="26" rx="6" width="311.75" x="280" y="62"></rect><text class="tb" x="599.75" y="81">72,5 %</text><text class="t e" x="260" y="117">Centros poblados y rural</text><text class="t e" x="260" y="134">disperso</text><rect class="or" height="26" rx="6" width="180.17" x="280" y="108"></rect><text class="tb" x="468.16999999999996" y="127">41,9 %</text><text class="ts" x="16" y="170">Fuente: DANE, ENTIC Hogares 2024 (boletín, p. 7).</text></svg>
+<figcaption>Figura 3. Hogares con internet en Colombia, 2024.</figcaption>
+</figure>
+<ul>
+<li>En 2024, el <strong>79,3 %</strong> de las personas de 5 años o más usó internet: <strong>84,6 %</strong> en cabeceras y <strong>61,7 %</strong> en centros poblados y rural disperso (DANE, ENTIC Hogares 2024).</li>
+<li>Entre las personas de <strong>60 años o más</strong>, solo el <strong>36,3 %</strong> usó internet y el <strong>63,7 %</strong> no lo usó (DANE, ECV 2020).</li>
+<li>El <strong>65,6 %</strong> de los hogares tenía conexión a internet en 2024: <strong>72,5 %</strong> en cabeceras y <strong>41,9 %</strong> en el campo (DANE).</li>
+</ul>
+<p><strong>Nota de verificación:</strong> los boletines del DANE de 2024 que se revisaron no publican el uso de internet por grupos de edad. Por eso la cifra de 36,3 % para personas mayores es la más reciente que se pudo comprobar y es de 2020. Es probable que hoy sea más alta, pero la brecha entre el 79,3 % general y el valor de las personas mayores se mantiene como referencia. Conviene actualizarla cuando el DANE publique el dato por edad.</p>
+<h3 id="por-qué-no-usan-internet-es-un-problema-de-aprendizaje-no-de-acceso">Por qué no usan internet: es un problema de aprendizaje, no de acceso</h3>
+<figure class="diagram" id="fig-razones">
+<svg aria-labelledby="tRazonesdepersonasmay dRazonesdepersonasmay" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 314" xmlns="http://www.w3.org/2000/svg"><title id="tRazonesdepersonasmay">Razones de personas mayores para no usar internet</title><desc id="dRazonesdepersonasmay">El 60,5 % de las personas de 60 años o más que no usan internet dice que no sabe usarlo; 26,8 % no lo considera necesario; 9,9 % dice que es muy costoso; 1,7 % por falta de cobertura.</desc><defs><marker id="arRazonesdepersonasmay" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbRazonesdepersonasmay" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><line class="grid" x1="270.0" x2="270.0" y1="12" y2="258"></line><line class="grid" x1="380.0" x2="380.0" y1="12" y2="258"></line><line class="grid" x1="490.0" x2="490.0" y1="12" y2="258"></line><line class="grid" x1="600.0" x2="600.0" y1="12" y2="258"></line><line class="grid" x1="710.0" x2="710.0" y1="12" y2="258"></line><text class="t e" x="250" y="33">No sabe usarlo</text><rect class="or" height="26" rx="6" width="266.2" x="270" y="16"></rect><text class="tb" x="544.2" y="35">60,5 %</text><text class="t e" x="250" y="75">No lo considera necesario</text><rect class="bl" height="26" rx="6" width="117.92" x="270" y="58"></rect><text class="tb" x="395.92" y="77">26,8 %</text><text class="t e" x="250" y="117">Es muy costoso</text><rect class="bl" height="26" rx="6" width="43.56" x="270" y="100"></rect><text class="tb" x="321.56" y="119">9,9 %</text><text class="t e" x="250" y="159">No hay cobertura en la zona</text><rect class="bl" height="26" rx="6" width="7.48" x="270" y="142"></rect><text class="tb" x="285.48" y="161">1,7 %</text><text class="t e" x="250" y="201">Otra razón</text><rect class="bl" height="26" rx="6" width="3.96" x="270" y="184"></rect><text class="tb" x="281.96" y="203">0,9 %</text><text class="t e" x="250" y="235">Razones de seguridad o</text><text class="t e" x="250" y="252">privacidad</text><rect class="bl" height="26" rx="6" width="3" x="270" y="226"></rect><text class="tb" x="278.44" y="245">0,1 %</text><text class="ts" x="16" y="284">Base: personas de 60 años o más que no usan internet (63,7 %). Fuente: DANE, ECV 2020 (Tabla 23).</text></svg>
+<figcaption>Figura 4. Razones de las personas mayores para no usar internet.</figcaption>
+</figure>
+<ul>
+<li>El <strong>60,5 %</strong> de las personas mayores que no usan internet dice que <strong>no sabe usarlo</strong>.</li>
+<li>El <strong>26,8 %</strong> no lo considera necesario y el <strong>9,9 %</strong> dice que es muy costoso.</li>
+<li>Solo el <strong>1,7 %</strong> menciona falta de cobertura y el <strong>0,1 %</strong> razones de seguridad o privacidad.</li>
+</ul>
+<p><strong>Qué significa para TecnoGuía:</strong> la barrera principal es no saber usarlo, no la conexión ni el precio. Esto respalda el módulo de tutoriales paso a paso con voz (RF-13 a RF-20) y la prueba de aprendizaje con quiz (RF-21 a RF-29).</p>
+<h3 id="qué-hacen-en-internet-quienes-sí-lo-usan">Qué hacen en internet quienes sí lo usan</h3>
+<figure class="diagram" id="fig-actividades">
+<svg aria-labelledby="tParaquéusaninternetl dParaquéusaninternetl" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 314" xmlns="http://www.w3.org/2000/svg"><title id="tParaquéusaninternetl">Para qué usan internet las personas mayores</title><desc id="dParaquéusaninternetl">Entre las personas de 60 años o más que usan internet: 84,4 % redes sociales; 45,9 % obtener información; 43,1 % correo; 22,1 % contenido audiovisual; 15,6 % medios; 12,8 % banca.</desc><defs><marker id="arParaquéusaninternetl" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbParaquéusaninternetl" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><line class="grid" x1="310.0" x2="310.0" y1="12" y2="258"></line><line class="grid" x1="410.0" x2="410.0" y1="12" y2="258"></line><line class="grid" x1="510.0" x2="510.0" y1="12" y2="258"></line><line class="grid" x1="610.0" x2="610.0" y1="12" y2="258"></line><line class="grid" x1="710.0" x2="710.0" y1="12" y2="258"></line><text class="t e" x="290" y="33">Redes sociales</text><rect class="or" height="26" rx="6" width="337.6" x="310" y="16"></rect><text class="tb" x="655.6" y="35">84,4 %</text><text class="t e" x="290" y="75">Obtener información</text><rect class="bl" height="26" rx="6" width="183.6" x="310" y="58"></rect><text class="tb" x="501.6" y="77">45,9 %</text><text class="t e" x="290" y="117">Correo electrónico</text><rect class="bl" height="26" rx="6" width="172.4" x="310" y="100"></rect><text class="tb" x="490.4" y="119">43,1 %</text><text class="t e" x="290" y="159">Televisión, videos y películas</text><rect class="bl" height="26" rx="6" width="88.4" x="310" y="142"></rect><text class="tb" x="406.4" y="161">22,1 %</text><text class="t e" x="290" y="201">Consultar medios de comunicación</text><rect class="bl" height="26" rx="6" width="62.4" x="310" y="184"></rect><text class="tb" x="380.4" y="203">15,6 %</text><text class="t e" x="290" y="235">Banca electrónica y servicios</text><text class="t e" x="290" y="252">financieros</text><rect class="bl" height="26" rx="6" width="51.2" x="310" y="226"></rect><text class="tb" x="369.2" y="245">12,8 %</text><text class="ts" x="16" y="284">Base: personas de 60 años o más que usan internet. Fuente: DANE, ECV 2020 (Tabla 22).</text></svg>
+<figcaption>Figura 5. Actividades en internet de personas de 60 años o más.</figcaption>
+</figure>
+<ul>
+<li>El <strong>84,4 %</strong> de las personas mayores que usan internet lo hace para <strong>redes sociales</strong>; el <strong>43,1 %</strong> para correo y solo el <strong>12,8 %</strong> para banca (DANE, ECV 2020).</li>
+<li>El celular es el dispositivo dominante: el <strong>98,0 %</strong> usa celular para acceder a internet, frente al <strong>31,1 %</strong> que usa computador (DANE, ECV 2020).</li>
+</ul>
+<p><strong>Qué significa para TecnoGuía:</strong> centrar el proyecto en redes sociales (objetivo general) responde al uso real, y el diseño debe pensarse primero para celular (RNF-02, RNF-15, RF-59).</p>
+<h3 id="el-riesgo-fraude-digital">El riesgo: fraude digital</h3>
+<figure class="diagram" id="fig-fbi">
+<svg aria-labelledby="tFraudecontramayoresd dFraudecontramayoresd" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 462" xmlns="http://www.w3.org/2000/svg"><title id="tFraudecontramayoresd">Fraude contra mayores de 60 años en Estados Unidos</title><desc id="dFraudecontramayoresd">Las pérdidas pasaron de 3.400 millones de dólares en 2023 a casi 4.900 millones en 2024. Inversión lidera con más de 1.800 millones, seguida de soporte técnico falso con 982 millones.</desc><defs><marker id="arFraudecontramayoresd" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbFraudecontramayoresd" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><text class="th" x="20" y="28">Pérdidas de víctimas de 60+ en EE. UU. (miles de millones de USD)</text><line class="grid" x1="40" x2="330" y1="350" y2="350"></line><rect class="bl" height="156.4" rx="8" width="90" x="80" y="193.6"></rect><text class="tb c" x="125" y="183.6">US$ 3,4 mil M</text><text class="tb c" x="125" y="372">2023</text><rect class="or" height="225.4" rx="8" width="90" x="200" y="124.6"></rect><text class="tb c" x="245" y="114.6">US$ 4,9 mil M</text><text class="tb c" x="245" y="372">2024</text><text class="tm" x="40" y="392">Aumento aproximado: 43 % entre 2023 y 2024.</text><text class="tb" x="400" y="80">Por tipo de estafa, 2024 (millones de USD)</text><text class="t" x="400" y="123">Inversión</text><rect class="or" height="14" rx="4" width="270.0" x="400" y="131"></rect><text class="tb" x="678.0" y="143">1.800 +</text><text class="t" x="400" y="175">Soporte técnico falso</text><rect class="bl" height="14" rx="4" width="147.3" x="400" y="183"></rect><text class="tb" x="555.3" y="195">982</text><text class="t" x="400" y="227">Confianza / romance</text><rect class="bl" height="14" rx="4" width="58.35" x="400" y="235"></rect><text class="tb" x="466.35" y="247">389</text><text class="t" x="400" y="279">Correo empresarial (BEC)</text><rect class="bl" height="14" rx="4" width="57.75" x="400" y="287"></rect><text class="tb" x="465.75" y="299">385</text><text class="ts" x="20" y="424">Fuente: FBI IC3, informe 2024 (cifras aproximadas, vía AARP) e informe 2023. Más de 147.000 quejas de</text><text class="ts" x="20" y="439">mayores de 60 en 2024; pérdida promedio cercana a US$ 83.000.</text></svg>
+<figcaption>Figura 6. Pérdidas por fraude de víctimas de 60 años o más en Estados Unidos (FBI IC3).</figcaption>
+</figure>
+<p><strong>Colombia (Policía Nacional, 2025):</strong></p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Indicador</th>
+<th>Cifra</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Denuncias por estafas en línea</td>
+<td><strong>64.628</strong></td>
+<td>Centro Cibernético Policial, citado por Noticias RCN</td>
+</tr>
+<tr class="even">
+<td>Incidentes cibernéticos atendidos</td>
+<td><strong>más de 13.000</strong></td>
+<td>Dijín y Centro Cibernético (balance del 31 de diciembre de 2025)</td>
+</tr>
+<tr class="odd">
+<td>Incidentes por robo de cuentas de WhatsApp</td>
+<td><strong>más de 1.300</strong></td>
+<td>Centro Cibernético Policial</td>
+</tr>
+<tr class="even">
+<td>Modalidad principal</td>
+<td>Suplantación de entidades financieras</td>
+<td>Dijín y Centro Cibernético</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Estados Unidos (referencia internacional, víctimas de 60 años o más):</strong></p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Indicador</th>
+<th>2023</th>
+<th>2024</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Víctimas o quejas</td>
+<td>más de 101.000</td>
+<td>más de 147.000</td>
+</tr>
+<tr class="even">
+<td>Pérdidas totales</td>
+<td>más de US$ 3.400 millones</td>
+<td>casi US$ 4.900 millones (+43 %)</td>
+</tr>
+<tr class="odd">
+<td>Pérdida promedio</td>
+<td>US$ 33.915</td>
+<td>cerca de US$ 83.000</td>
+</tr>
+<tr class="even">
+<td>Estafa más costosa</td>
+<td>Inversión (más de US$ 1.200 millones)</td>
+<td>Inversión (más de US$ 1.800 millones)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Notas de verificación:</strong></p>
+<ul>
+<li>Las fuentes colombianas consultadas indican que la mayoría de los reportes viene de Bogotá, Medellín, Cali, Barranquilla y Cartagena, y que afecta sobre todo a personas de 18 a 30 años. <strong>No se encontró una cifra oficial colombiana de fraude desagregada para mayores de 60 años</strong>; por eso se usa el FBI como referencia internacional. Las cifras de Colombia y Estados Unidos no son comparables entre sí.</li>
+<li>Las cifras del FBI de 2024 se tomaron de la cobertura de AARP sobre el informe IC3 y son aproximadas («casi», «más de»). Para citarlas en un documento formal, verifique los valores exactos en el informe original.</li>
+<li>Las modalidades más costosas para mayores en el FBI son inversión, soporte técnico falso y estafas de confianza o romance. El soporte técnico falso ya tiene tarjeta en TecnoGuía (RF-35); <strong>las estafas de inversión y las de romance o confianza no tienen tarjeta propia y conviene agregarlas</strong>. La modalidad colombiana más frecuente, la suplantación de bancos y el robo de WhatsApp, queda cubierta por el detector de enlaces (RF-34) y por la tarjeta de clonación de WhatsApp.</li>
+</ul>
+<h3 id="de-la-evidencia-a-los-requisitos">De la evidencia a los requisitos</h3>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Evidencia</th>
+<th>Qué implica</th>
+<th>Requisitos que la atienden</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>63,7 % de las personas mayores no usa internet y el 60,5 % de ellas dice no saber usarlo</td>
+<td>Enseñar paso a paso, sin prisa y con voz</td>
+<td>RF-13 a RF-20, RF-60</td>
+</tr>
+<tr class="even">
+<td>84,4 % de los usuarios mayores usa redes sociales</td>
+<td>Centrar los contenidos en WhatsApp, Facebook, Instagram, TikTok y YouTube</td>
+<td>RF-14, RF-21, RF-40</td>
+</tr>
+<tr class="odd">
+<td>98,0 % accede desde el celular</td>
+<td>Diseño móvil primero y botones grandes</td>
+<td>RNF-01, RNF-02, RF-59</td>
+</tr>
+<tr class="even">
+<td>12 a 13 % no sabe leer ni escribir</td>
+<td>Lectura en voz alta, voz y lenguaje sencillo</td>
+<td>RF-16, RF-17, RF-36, RNF-03, RNF-05</td>
+</tr>
+<tr class="odd">
+<td>Fraude creciente: suplantación de bancos, robo de WhatsApp, soporte técnico falso, estafas de confianza</td>
+<td>Alertas, detector de enlaces y guía de estafas</td>
+<td>RF-30, RF-34, RF-35, RF-37, RF-61, RF-65</td>
+</tr>
+<tr class="even">
+<td>El 41,9 % de los hogares rurales tiene internet</td>
+<td>Que la plataforma siga funcionando con conexión débil y avise con claridad</td>
+<td>RNF-16, RNF-24</td>
+</tr>
+<tr class="odd">
+<td>La población de 60+ pasará de 13,9 % a 17,5 %</td>
+<td>Poder crecer en usuarios y contenido</td>
+<td>RNF-23, RNF-28</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="accesibilidad-contraste-de-la-paleta-naranja-y-azul-rnf-26">Accesibilidad: contraste de la paleta naranja y azul (RNF-26)</h3>
+<p>La guía WCAG 2.2 del W3C (criterio 1.4.3, nivel AA) exige un contraste de al menos <strong>4,5:1</strong> para texto normal y <strong>3:1</strong> para texto grande. La tabla muestra el contraste calculado con los colores reales de frontend/src/styles/tokens.css de la aplicación.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Combinación</th>
+<th>Colores</th>
+<th>Contraste</th>
+<th>¿Cumple 4,5:1 (AA)?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Texto (–texto) sobre blanco</td>
+<td>#1f2a3d sobre #ffffff</td>
+<td>14,41:1</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Texto sobre el fondo (–fondo)</td>
+<td>#1f2a3d sobre #f4f6fa</td>
+<td>13,32:1</td>
+<td>Sí</td>
+</tr>
+<tr class="odd">
+<td>Texto suave (–texto-suave) sobre el fondo</td>
+<td>#5b6b84 sobre #f4f6fa</td>
+<td>5,00:1</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Azul (–azul) sobre blanco</td>
+<td>#1e4d8c sobre #ffffff</td>
+<td>8,42:1</td>
+<td>Sí</td>
+</tr>
+<tr class="odd">
+<td>Texto blanco sobre azul (–azul)</td>
+<td>#ffffff sobre #1e4d8c</td>
+<td>8,42:1</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Texto blanco sobre azul oscuro (–azul-900)</td>
+<td>#ffffff sobre #0b2456</td>
+<td>14,99:1</td>
+<td>Sí</td>
+</tr>
+<tr class="odd">
+<td>Texto oscuro sobre naranja (–naranja)</td>
+<td>#1f2a3d sobre #f07a2a</td>
+<td>5,16:1</td>
+<td>Sí</td>
+</tr>
+<tr class="even">
+<td>Texto blanco sobre naranja (–naranja)</td>
+<td>#ffffff sobre #f07a2a</td>
+<td>2,79:1</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>Texto blanco sobre naranja oscuro (–naranja-oscuro)</td>
+<td>#ffffff sobre #d9661a</td>
+<td>3,58:1</td>
+<td>Solo texto grande (3:1)</td>
+</tr>
+<tr class="even">
+<td>Naranja oscuro sobre naranja claro (–naranja-claro)</td>
+<td>#d9661a sobre #fff1e6</td>
+<td>3,24:1</td>
+<td>Solo texto grande (3:1)</td>
+</tr>
+<tr class="odd">
+<td>Texto blanco sobre verde (–verde)</td>
+<td>#ffffff sobre #16a34a</td>
+<td>3,30:1</td>
+<td>Solo texto grande (3:1)</td>
+</tr>
+<tr class="even">
+<td>Texto blanco sobre rojo (–rojo)</td>
+<td>#ffffff sobre #dc2626</td>
+<td>4,83:1</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusión práctica:</strong> los textos y el azul cumplen con holgura. El texto blanco sobre el naranja (–naranja) y sobre el verde no llega a 4,5:1, y el blanco sobre el naranja oscuro solo sirve para texto grande. Sobre el naranja conviene usar texto oscuro (5,16:1). Por eso el RNF-26 queda «Parcial»: falta revisar en qué pantallas hay texto blanco sobre naranja o verde.</p>
+<h3 id="respaldo-para-el-despliegue-en-google-cloud-rnf-28">Respaldo para el despliegue en Google Cloud (RNF-28)</h3>
+<ul>
+<li>Google publica para <strong>Cloud Run</strong> un objetivo de disponibilidad mensual de <strong>99,95 %</strong> (99,9 % en la región de Estocolmo). Equivale a unos <strong>22 minutos</strong> de caída al mes como máximo antes de que Google ofrezca créditos.</li>
+<li>Si la disponibilidad baja de 99,95 %, Google ofrece un crédito del <strong>10 %</strong> de la factura del servicio afectado (hasta 99,00 %), <strong>25 %</strong> (entre 95 y 99 %) y <strong>50 %</strong> (menos de 95 %). El crédito se debe solicitar en los 30 días siguientes.</li>
+<li>Esta garantía cubre Cloud Run (el servidor FastAPI en contenedor). La base de datos PostgreSQL y las demás piezas tienen sus propias condiciones, que no se verificaron para este documento.</li>
+</ul>
+<h2 id="objetivos">Objetivos</h2>
+<p><strong>Objetivo del sistema:</strong> proveer una plataforma tecnológica accesible que facilite la alfabetización digital de adultos mayores mediante asistencia automatizada, seguridad preventiva y evaluaciones prácticas para ver si el usuario aprendió.</p>
+<p><strong>Objetivo general:</strong> desarrollar una plataforma web inclusiva con asistencia guiada, herramientas de ciberseguridad y evaluaciones interactivas para fomentar la autonomía digital en adultos mayores en sus redes sociales.</p>
+<p><strong>Objetivos específicos:</strong></p>
+<ul>
+<li><strong>Analizar</strong> los requerimientos de accesibilidad para crear interfaces intuitivas y de baja fricción cognitiva.</li>
+<li><strong>Diseñar</strong> la arquitectura del sistema y la base de datos para gestionar el contenido educativo y el despliegue web.</li>
+<li><strong>Desarrollar</strong> los módulos interactivos integrando asistencia con Inteligencia Artificial restringida solo a lo inclusivo de TecnoGuía, prevención de estafas y tutoriales paso a paso.</li>
+<li><strong>Implementar</strong> un sistema de evaluación con simulaciones para medir y retroalimentar el aprendizaje en tiempo real.</li>
+<li><strong>Ejecutar</strong> pruebas de usabilidad con adultos mayores para validar la efectividad y adaptabilidad de la plataforma.</li>
+</ul>
+<h2 id="alcance-del-proyecto">Alcance del proyecto</h2>
+<p>El proyecto contempla el diseño y desarrollo de la página web TecnoGuía, ejecutado bajo la <strong>metodología en Cascada</strong> por un equipo de desarrollo de cinco personas.</p>
+<p><strong>Alcance funcional.</strong> La página web centralizará herramientas de apoyo para el adulto mayor con estos módulos:</p>
+<ul>
+<li><strong>Asistencia inteligente (TecnoIA):</strong> chat interactivo con soporte de entrada por voz, configurado para resolver dudas específicas sobre el uso de redes sociales (cómo publicar, cómo enviar mensajes, etc.) y navegación web básica de forma empática.</li>
+<li><strong>Módulo de aprendizaje:</strong> guías audiovisuales y tutoriales interactivos paso a paso para enseñar el manejo de plataformas sociales desde cero.</li>
+<li><strong>Seguridad y prevención:</strong> herramientas de protección en tiempo real, con alertas de seguridad, identificación de enlaces peligrosos y consejos contra estafas digitales.</li>
+<li><strong>Interfaz accesible:</strong> diseño visual de alta accesibilidad (paleta naranja y azul) con botones grandes y menús simplificados, para reducir la fricción cognitiva del usuario.</li>
+</ul>
+<p><strong>Alcance tecnológico.</strong> Arquitectura cliente-servidor basada en el desarrollo y consumo de FastAPI para el backend, un frontend desarrollado en React y persistencia de datos en una base de datos relacional (PostgreSQL).</p>
+<h2 id="actores-de-tecnoguía">Actores de TecnoGuía</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Actor</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Adulto mayor</td>
+<td>Usuario principal de la página web. Interactúa con los tutoriales, el asistente TecnoIA y los módulos de seguridad para aprender a usar las redes sociales de forma segura.</td>
+</tr>
+<tr class="even">
+<td>Administrador</td>
+<td>Gestiona la configuración del sistema, administra los permisos de los usuarios y monitorea el correcto funcionamiento de la plataforma.</td>
+</tr>
+<tr class="odd">
+<td>Editor de contenido</td>
+<td>Crea, actualiza y organiza los tutoriales paso a paso, el material audiovisual y los cuestionarios de evaluación.</td>
+</tr>
+<tr class="even">
+<td>API externa (TecnoIA / voz)</td>
+<td>Servicio externo automatizado que procesa el reconocimiento de voz y genera las respuestas del chat interactivo de Inteligencia Artificial.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="requisitos-adicionales-derivados-de-la-propuesta">Requisitos adicionales derivados de la propuesta</h2>
+<p>Estos requisitos salen del planteamiento y no estaban cubiertos en las secciones 2 y 3.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RF-60</td>
+<td>El chat de TecnoIA debe aceptar entrada por voz además de texto.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge no">Pendiente</span> (el reconocimiento de voz existe solo para órdenes de tutoriales)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-61</td>
+<td>TecnoIA debe limitar sus respuestas a temas de TecnoGuía: redes sociales, navegación web básica y seguridad, con tono empático.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge mid">Parcial</span> (el prompt actual es genérico: “temas tecnológicos”)</td>
+</tr>
+<tr class="odd">
+<td class="code">RF-62</td>
+<td>Debe existir el rol Editor de contenido, que crea, actualiza y organiza tutoriales, material audiovisual y cuestionarios sin acceder a la gestión de usuarios.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge no">Pendiente</span> (hoy solo existen los roles usuario y admin)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-63</td>
+<td>El sistema debe incluir guías audiovisuales (video o audio) dentro del módulo de aprendizaje.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge mid">Parcial</span> (hay 4 episodios de audio en Radio, pero faltan los archivos de audio y las imágenes de tutoriales; la carpeta solo trae un LEEME)</td>
+</tr>
+<tr class="odd">
+<td class="code">RF-64</td>
+<td>El sistema debe ofrecer evaluaciones con simulaciones que midan y retroalimenten el aprendizaje en tiempo real.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge mid">Parcial</span> (quiz con explicación y juegos; sin simulaciones de las apps)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-65</td>
+<td>El sistema debe emitir alertas de seguridad en tiempo real al usuario.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge no">Pendiente</span> (hay análisis de enlaces bajo demanda, no alertas automáticas)</td>
+</tr>
+<tr class="odd">
+<td class="code">RF-66</td>
+<td>El sistema debe permitir ejecutar pruebas de usabilidad con adultos mayores y registrar sus resultados.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge no">Pendiente</span> (actividad del proyecto, no de la aplicación)</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-26</td>
+<td>La interfaz debe usar una paleta naranja y azul de alta accesibilidad, con contraste suficiente (WCAG AA como referencia).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge mid">Parcial</span> (los colores de tokens.css cumplen 4,5:1 salvo el blanco sobre naranja y sobre verde; ver la tabla de contraste)</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-27</td>
+<td>La arquitectura debe ser cliente-servidor: backend FastAPI, frontend React y base de datos relacional PostgreSQL.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge mid">Parcial</span> (el código usa SQLite por defecto y admite MySQL)</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-28</td>
+<td>La plataforma debe desplegarse públicamente en la nube de Google (Google Cloud), con alta disponibilidad y HTTPS.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge no">Pendiente</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-29</td>
+<td>El desarrollo debe seguir la metodología en Cascada (requisitos, diseño, implementación, pruebas, despliegue) con entregables documentados por fase.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge info">En curso</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="diferencias-entre-la-propuesta-y-el-código-actual">Diferencias entre la propuesta y el código actual</h2>
+<ul>
+<li><strong>Base de datos:</strong> la propuesta indica PostgreSQL; el código usa SQLite y acepta MySQL. PostgreSQL se puede activar con la variable DB_URL (por ejemplo <code>postgresql+psycopg2://...</code>) agregando el controlador psycopg2 a requirements.txt.</li>
+<li><strong>Roles:</strong> la propuesta define cuatro actores (adulto mayor, administrador, editor de contenido, API externa); el código implementa dos roles (usuario y admin) más los servicios externos.</li>
+<li><strong>TecnoIA:</strong> la propuesta pide chat con voz; el inicio del usuario carga un chat externo (Botpress) y el backend tiene un servicio de chat por texto (OpenAI) sin pantalla propia. El chat no tiene entrada por voz.</li>
+<li><strong>Despliegue:</strong> la propuesta contempla Google Cloud; hoy el sistema corre en red local.</li>
+<li><strong>Documentos del repositorio:</strong> la carpeta docs (v2.1) sigue hablando de correo, MySQL y casos de uso UC-01 a UC-10; esta versión los reemplaza.</li>
+<li>La propuesta menciona un archivo de requisitos (Libro1.xlsx) que no estaba entre los archivos recibidos; si se comparte, se integra y se concilian los códigos.</li>
+</ul>
+<h1 id="introducción-técnica">1. Introducción técnica</h1>
+<h2 id="propósito">1.1 Propósito</h2>
+<p>Este documento reúne los requisitos funcionales, los requisitos no funcionales, los casos de uso y las historias de usuario de TecnoGuía. Sirve como referencia común para el equipo de desarrollo, el Product Owner y quienes evalúen el proyecto.</p>
+<h2 id="alcance-del-producto">1.2 Alcance del producto</h2>
+<p>TecnoGuía ayuda a personas mayores a usar redes sociales y servicios digitales con seguridad. Ofrece tutoriales paso a paso con voz, un quiz de 20 preguntas, herramientas de protección (detector de enlaces, guía de estafas, escudo de privacidad, contactos de emergencia), un traductor de palabras de internet, radio educativa, juegos, mapa de lugares cercanos y un panel de administración.</p>
+<h2 id="tecnologías">1.3 Tecnologías</h2>
+<ul>
+<li>Frontend: React 18, Vite 6, React Router 6, Axios, Leaflet (mapas), Tailwind 4, lucide-react, qrcode.react, Web Speech API (voz), tipografía Poppins.</li>
+<li>Backend: FastAPI, SQLAlchemy 2, JWT (PyJWT), Werkzeug (hash de contraseñas), OpenAI (servicio de chat), Twilio (SMS, por su API HTTP).</li>
+<li>Base de datos: SQLite por defecto (tecnoguia.db); MySQL o PostgreSQL con la variable DB_URL.</li>
+<li>Servicios externos: OpenStreetMap (Nominatim, Overpass, OSRM), OpenAI, Twilio y Botpress (chat TecnoIA del inicio).</li>
+</ul>
+<h2 id="actores">1.4 Actores</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Actor</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Usuario (adulto mayor)</td>
+<td>Persona que aprende y usa las herramientas de la plataforma. Rol “usuario”.</td>
+</tr>
+<tr class="even">
+<td>Administrador</td>
+<td>Gestiona usuarios, actividad y contenido. Rol “admin”.</td>
+</tr>
+<tr class="odd">
+<td>Servidor API (FastAPI)</td>
+<td>Valida sesión y roles, guarda y entrega los datos.</td>
+</tr>
+<tr class="even">
+<td>Servicio SMS (Twilio)</td>
+<td>Envía al celular el código para recuperar la contraseña.</td>
+</tr>
+<tr class="odd">
+<td>Servicio de IA (OpenAI)</td>
+<td>Responde las preguntas del servicio de chat de TecnoIA.</td>
+</tr>
+<tr class="even">
+<td>Chat externo (Botpress)</td>
+<td>Muestra el asistente TecnoIA en el inicio del usuario.</td>
+</tr>
+<tr class="odd">
+<td>Servicios de mapas (OpenStreetMap)</td>
+<td>Búsqueda de direcciones, lugares cercanos y rutas.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="convenciones">1.5 Convenciones</h2>
+<ul>
+<li>Prioridad MoSCoW: Must (indispensable), Should (importante), Could (deseable).</li>
+<li>Estado: <strong>Implementado</strong> (funciona de punta a punta en el código), <strong>Parcial</strong> (existe una parte, por ejemplo solo la pantalla o solo el servicio) o <strong>Pendiente</strong>.</li>
+</ul>
+<h1 id="requisitos-funcionales">2. Requisitos funcionales</h1>
+<h2 id="cuenta-y-acceso">2.1 Cuenta y acceso</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RF-01</td>
+<td>El sistema debe permitir crear una cuenta con nombre, número de celular colombiano de 10 dígitos y contraseña (mínimo 6 caracteres) con confirmación de contraseña. El correo es opcional en el servicio; si no se envía, se crea un correo interno. Todo registro nuevo recibe el rol “usuario” y estado “activo”; el rol nunca llega desde el formulario.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-02</td>
+<td>El sistema debe validar que no exista otra cuenta con el mismo celular o correo y responder con un mensaje claro (código 409).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-03</td>
+<td>El sistema debe permitir iniciar sesión con celular y contraseña y entregar un token de sesión con vigencia de 8 horas.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-04</td>
+<td>El sistema debe permitir iniciar sesión con un código de 6 dígitos enviado por SMS a un celular colombiano. El código vence a los 5 minutos, admite 5 intentos y solo se puede pedir uno nuevo cada 60 segundos.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge no">Pendiente</span> (el código tiene los esquemas, pero no una ruta de inicio de sesión por SMS; los códigos SMS se usan para recuperar la contraseña)</td>
+</tr>
+<tr class="odd">
+<td class="code">RF-05</td>
+<td>Si el celular no tiene cuenta, el inicio por SMS debe pedir el nombre y crear la cuenta automáticamente.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge no">Pendiente</span> (sin ruta en el servicio)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-06</td>
+<td>El sistema debe rechazar el inicio de sesión de cuentas inactivas con el mensaje “Esta cuenta está inactiva. Contacta a un administrador.”</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-07</td>
+<td>Tras iniciar sesión, el sistema debe redirigir al usuario a Inicio de usuario y al administrador al Panel de administración.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-08</td>
+<td>El sistema debe permitir recuperar la contraseña con el celular: el usuario pide un código de 6 dígitos por SMS (vence a los 5 minutos, admite 5 intentos y un pedido cada 60 segundos), la respuesta es genérica y no revela si el celular existe, y al verificar el código recibe un token de 15 minutos de un solo uso.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span> (por SMS; sin credenciales de Twilio el código solo aparece en la terminal del servidor)</td>
+</tr>
+<tr class="odd">
+<td class="code">RF-09</td>
+<td>El sistema debe permitir restablecer la contraseña con el token de recuperación (mínimo 6 caracteres) y dejarlo inutilizable después.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-10</td>
+<td>El sistema debe permitir cerrar sesión eliminando el token local y regresando a la pantalla de inicio.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-11</td>
+<td>Si el token vence o no es válido (401), el sistema debe borrar la sesión local y llevar al inicio de sesión.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-12</td>
+<td>El sistema debe verificar el rol en el servidor en cada ruta protegida y responder 403 “No tienes permiso para esta sección.” cuando no corresponda.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tutoriales">2.2 Tutoriales</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RF-13</td>
+<td>El sistema debe mostrar el catálogo de 13 tutoriales con red social, título, descripción y duración, ordenados según el catálogo.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-14</td>
+<td>El sistema debe permitir filtrar los tutoriales por red social (WhatsApp, Facebook, Instagram, TikTok, YouTube) y por la opción Quiz.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-15</td>
+<td>El sistema debe guiar cada tutorial paso a paso mostrando “Paso X de Y” y exigir pulsar “Ya lo hice” antes de habilitar “Siguiente paso”.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-16</td>
+<td>El sistema debe leer en voz alta cada paso (voz en español, velocidad reducida) y permitir detener la lectura.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-17</td>
+<td>El sistema debe aceptar órdenes de voz (“siguiente”, “listo”, “repetir”, “volver”), activando el micrófono solo cuando el usuario lo pida.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-18</td>
+<td>El sistema debe guardar el progreso por usuario y tutorial con estado (no iniciado, en progreso, completado) y porcentaje de 0 a 100.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-19</td>
+<td>El sistema debe mostrar la etiqueta “Completado” y el botón “Repasar” en los tutoriales terminados y permitir repetir desde el paso 1.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-20</td>
+<td>El sistema debe mostrar una advertencia de seguridad y un resumen asociados a cada tutorial.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="quiz">2.3 Quiz</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RF-21</td>
+<td>El sistema debe presentar un quiz de 20 preguntas de opción múltiple sobre Instagram, Facebook, TikTok, WhatsApp y YouTube.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-22</td>
+<td>El sistema debe mezclar el orden de las preguntas y de las opciones en cada intento, calculando el puntaje con la respuesta correcta real.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-23</td>
+<td>El sistema debe indicar si la respuesta es correcta, mostrar la explicación y bloquear el cambio de respuesta.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-24</td>
+<td>El sistema debe permitir pausar y continuar el quiz, y volver a la pregunta anterior para revisarla.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-25</td>
+<td>El sistema debe mostrar la racha de aciertos consecutivos cuando sea mayor a 1.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-26</td>
+<td>Al finalizar, el sistema debe mostrar el puntaje (por ejemplo 14/20), un mensaje según el porcentaje y el mejor puntaje del dispositivo.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-27</td>
+<td>El sistema debe guardar el resultado en el servidor (puntaje, total, porcentaje, fecha), marcar el quiz como completado y registrar la actividad.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge mid">Parcial</span> (el servicio y la pantalla existen, pero el servicio busca el quiz «quiz_redes_sociales» en la tabla quizzes y seed.py no lo crea; sin esa fila responde 404)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-28</td>
+<td>El sistema debe entregar al usuario sus últimos 20 resultados (GET /api/quiz/resultados).</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-29</td>
+<td>El sistema debe permitir volver a intentar el quiz o ir a repasar tutoriales.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="seguridad-y-ayuda-diaria">2.4 Seguridad y ayuda diaria</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RF-30</td>
+<td>El sistema debe mostrar un botón grande de llamada a la línea 123 y una lista de líneas nacionales (Policía, Bomberos, Cruz Roja Colombiana y otras).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-31</td>
+<td>El sistema debe permitir al usuario registrar contactos de emergencia con nombre, teléfono y parentesco; nombre y teléfono son obligatorios.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-32</td>
+<td>El sistema debe listar los contactos del usuario y permitir llamarlos con un toque (enlace tel:).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-33</td>
+<td>El sistema debe permitir eliminar contactos, y solo los propios (404 si el contacto no pertenece al usuario).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-34</td>
+<td>El sistema debe analizar un enlace pegado por el usuario y mostrar un semáforo (verde, amarillo, rojo) con una explicación sencilla, considerando marcas imitadas, dominios oficiales, acortadores de enlaces y terminaciones sospechosas.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span> (análisis local en el navegador)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-35</td>
+<td>El sistema debe mostrar tarjetas de estafas comunes (premios falsos, suplantación de familiares, mensajes bancarios falsos, clonación de WhatsApp, ofertas de empleo falsas, códigos QR falsos, falso soporte técnico) con recomendaciones.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-36</td>
+<td>Las tarjetas de estafas deben permitir aumentar el tamaño de letra, activar alto contraste y leer el contenido en voz alta.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-37</td>
+<td>El sistema debe explicar cómo proteger la privacidad: público, solo amigos, solo yo, ubicación en tiempo real, permisos de apps, verificación en dos pasos y revisión periódica, con lectura en voz alta.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-38</td>
+<td>El sistema debe ofrecer un traductor de términos de internet con búsqueda por palabra, alias o emoji, filtro por categoría, ilustración y lectura en voz alta.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-39</td>
+<td>El sistema debe presentar fichas de aplicaciones útiles (Instagram, Facebook, WhatsApp, YouTube, TikTok, Google Maps) con su explicación.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-40</td>
+<td>El sistema debe ofrecer Radio TecnoGuía con 4 episodios (introducción, WhatsApp, redes sociales y seguridad en internet), con reproducción de audio, puntos clave y lectura en voz del guion.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge mid">Parcial</span> (los archivos de audio /audio/episodio-N.mp3 no están en el repositorio; la lectura en voz del guion sí funciona)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-41</td>
+<td>El sistema debe ofrecer tres juegos educativos: Sopa de letras, Adivina la pareja y Adivina la app, con lectura del resultado en voz alta y registro del progreso.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-42</td>
+<td>El sistema debe permitir ubicar al usuario (geolocalización), buscar direcciones y mostrar lugares cercanos en un radio de 5 km por categoría (educación, tecnología, restaurantes, hospitales, bibliotecas, bancos) y trazar la ruta en carro, a pie o en bicicleta.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span> (usa servicios públicos de OpenStreetMap)</td>
+</tr>
+<tr class="even">
+<td class="code">RF-43</td>
+<td>El sistema debe permitir al usuario consultar a TecnoIA con preguntas sobre tecnología y recibir respuestas en lenguaje sencillo. Solo usuarios con sesión iniciada.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge mid">Parcial</span> (servicio POST /api/chat listo, sin pantalla propia; el inicio carga un chat de Botpress)</td>
+</tr>
+<tr class="odd">
+<td class="code">RF-44</td>
+<td>El sistema debe permitir configurar el tamaño del texto (80 % a 160 %), el modo oscuro, los comandos de voz, la lectura en voz alta y las notificaciones, guardando las preferencias en el dispositivo.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-45</td>
+<td>El sistema debe contar con una pantalla de Historial del usuario.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge no">Pendiente</span> (pantalla vacía)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="administración">2.5 Administración</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RF-46</td>
+<td>El sistema debe mostrar al administrador el total de usuarios, usuarios activos, administradores, total de actividades y las 10 acciones más recientes.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-47</td>
+<td>El sistema debe permitir listar y buscar usuarios, y consultar el detalle de cada uno.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-48</td>
+<td>El sistema debe permitir editar nombre, correo, celular y estado (activo o inactivo) de un usuario, validando que el correo y el celular no pertenezcan a otra persona (409).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-49</td>
+<td>El sistema debe impedir que un administrador desactive o elimine su propia cuenta.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-50</td>
+<td>El sistema debe permitir eliminar usuarios.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-51</td>
+<td>El sistema debe registrar automáticamente la actividad (inicio de sesión, cuenta creada, tutorial completado, quiz completado, contacto agregado, restablecimiento de contraseña, edición de usuario) con fecha y hora.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-52</td>
+<td>El sistema debe permitir al administrador consultar el registro completo de actividades.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-53</td>
+<td>El sistema debe permitir al administrador crear, listar y eliminar tutoriales (con identificador tipo slug, título, descripción, ícono y orden).</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-54</td>
+<td>El sistema debe permitir al administrador crear preguntas de quiz con sus respuestas y marcar la correcta.</td>
+<td><span class="chip could">Could</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="datos-y-operación">2.6 Datos y operación</h2>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Requisito</th>
+<th>Prioridad</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RF-55</td>
+<td>El sistema debe cargar el catálogo inicial (13 tutoriales y el quiz) desde data/catalogo.json con el comando seed.py, sin borrar datos existentes.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-56</td>
+<td>El sistema debe crear un administrador inicial y un usuario de prueba cuando se definen ADMIN_TELEFONO y ADMIN_CONTRASENA (y PRUEBA_TELEFONO y PRUEBA_CONTRASENA).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-57</td>
+<td>El sistema debe crear las tablas automáticamente al arrancar si no existen.</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="even">
+<td class="code">RF-58</td>
+<td>El sistema debe exponer una verificación de salud del API (GET /api/health) y documentación interactiva en /docs.</td>
+<td><span class="chip should">Should</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+<tr class="odd">
+<td class="code">RF-59</td>
+<td>El sistema debe aceptar conexiones desde el celular en la misma red WiFi (CORS para localhost y redes privadas; el frontend usa el mismo host del servidor).</td>
+<td><span class="chip must">Must</span></td>
+<td><span class="badge ok">Implementado</span></td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="requisitos-no-funcionales">3. Requisitos no funcionales</h1>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Categoría</th>
+<th>Requisito</th>
+<th>Medida o verificación</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">RNF-01</td>
+<td>Usabilidad</td>
+<td>La interfaz debe ser simple, con botones grandes, íconos claros y una sola acción principal por pantalla.</td>
+<td>Botones de al menos 44 px (56 px en “Siguiente paso”); campos de formulario de al menos 48 px de alto</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-02</td>
+<td>Usabilidad móvil</td>
+<td>Todas las pantallas deben verse completas, sin desplazamiento lateral, desde 360 px de ancho.</td>
+<td>Prueba en celular en vertical y horizontal</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-03</td>
+<td>Accesibilidad</td>
+<td>Debe haber lectura en voz alta, órdenes de voz, alto contraste, modo oscuro y texto ampliable al 160 %.</td>
+<td>Verificación manual por pantalla</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-04</td>
+<td>Accesibilidad</td>
+<td>Debe poder usarse con teclado y con etiquetas ARIA en los controles interactivos.</td>
+<td>Navegación con Tab sin trampas de foco</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-05</td>
+<td>Idioma</td>
+<td>Todo el contenido debe estar en español de Colombia, con frases cortas y lenguaje sencillo (sin tecnicismos o con su explicación).</td>
+<td>Revisión de textos por el Product Owner</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-06</td>
+<td>Seguridad</td>
+<td>Las contraseñas deben almacenarse con hash (Werkzeug), nunca en texto plano.</td>
+<td>Revisión del campo contrasena_hash</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-07</td>
+<td>Seguridad</td>
+<td>La sesión debe usar JWT firmado (HS256) con vigencia de 8 horas y los roles deben validarse en el servidor.</td>
+<td>Pruebas de 401 y 403</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-08</td>
+<td>Seguridad</td>
+<td>Los códigos SMS deben guardarse con hash, vencer en 5 minutos, limitarse a 5 intentos y 1 solicitud por minuto.</td>
+<td>Pruebas de límites</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-09</td>
+<td>Seguridad</td>
+<td>El token de recuperación debe vencer en 15 minutos, ser de un solo uso y no revelar si el celular existe.</td>
+<td>Pruebas de respuesta genérica</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-10</td>
+<td>Seguridad</td>
+<td>Las claves (SECRET_KEY, OPENAI_API_KEY, Twilio) deben leerse de variables de entorno, no del código, y el archivo .env no debe subirse al repositorio.</td>
+<td>Revisión de .gitignore y de la clave por defecto</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-11</td>
+<td>Seguridad</td>
+<td>El CORS debe restringirse al dominio real en producción y la comunicación debe usar HTTPS.</td>
+<td>Configuración de FRONTEND_ORIGIN y certificado</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-12</td>
+<td>Privacidad</td>
+<td>Los datos personales deben limitarse a nombre, contacto y progreso; las preferencias y el mejor puntaje se guardan solo en el dispositivo.</td>
+<td>Revisión del modelo de datos</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-13</td>
+<td>Rendimiento</td>
+<td>Una pantalla debe cargar en menos de 3 segundos en red WiFi local.</td>
+<td>Medición con herramientas del navegador</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-14</td>
+<td>Rendimiento</td>
+<td>Los servicios del API deben responder en menos de 2 segundos en condiciones normales (excepto IA y mapas, que dependen de terceros).</td>
+<td>Medición en /docs o con pruebas de carga ligera</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-15</td>
+<td>Disponibilidad</td>
+<td>En red local el servidor debe escuchar en 0.0.0.0 (puerto 8000) y el frontend en el puerto 5173.</td>
+<td>Acceso desde el celular</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-16</td>
+<td>Tolerancia a fallos</td>
+<td>Si falla el guardado del progreso, el tutorial o el quiz deben seguir funcionando y avisar al usuario con un mensaje claro.</td>
+<td>Prueba con el servidor apagado</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-17</td>
+<td>Compatibilidad</td>
+<td>Debe funcionar en navegadores modernos (Chrome, Edge, Safari, Firefox). La voz depende de Web Speech API; si no existe, los botones aparecen deshabilitados y el resto sigue funcionando.</td>
+<td>Prueba en cada navegador</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-18</td>
+<td>Compatibilidad</td>
+<td>El reconocimiento de voz y la geolocalización requieren HTTPS fuera de localhost.</td>
+<td>Prueba en un dominio publicado</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-19</td>
+<td>Portabilidad</td>
+<td>La base de datos debe funcionar con SQLite sin instalación y poder cambiarse a MySQL o PostgreSQL con la variable DB_URL.</td>
+<td>Prueba de arranque con cada base</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-20</td>
+<td>Mantenibilidad</td>
+<td>El código debe separarse en frontend (pages, components, api, styles, hooks, data) y backend (app, models, database, seed) con nombres en español.</td>
+<td>Revisión de estructura</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-21</td>
+<td>Integridad de datos</td>
+<td>Debe haber restricciones de unicidad (correo, celular, slug, progreso por usuario y tutorial) y eliminación en cascada de datos dependientes.</td>
+<td>Revisión de models.py</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-22</td>
+<td>Auditabilidad</td>
+<td>Las acciones relevantes deben quedar en la tabla de actividades con fecha y hora.</td>
+<td>Consulta del Panel &gt; Actividades</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-23</td>
+<td>Escalabilidad</td>
+<td>La arquitectura debe permitir pasar a una base de datos de servidor, publicar en la nube y mover los módulos locales (detector, estafas, privacidad, radio, traductor) al backend.</td>
+<td>Plan de migración</td>
+</tr>
+<tr class="even">
+<td class="code">RNF-24</td>
+<td>Dependencias externas</td>
+<td>Los módulos con terceros (mapas, IA y SMS) deben degradar con mensajes claros cuando el servicio no responda.</td>
+<td>Prueba sin conexión al servicio</td>
+</tr>
+<tr class="odd">
+<td class="code">RNF-25</td>
+<td>Documentación</td>
+<td>Debe mantenerse documentación actualizada de instalación, red local, requisitos, casos de uso e historias.</td>
+<td>Carpeta docs actualizada en cada versión</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los requisitos RNF-26 a RNF-29 (paleta naranja y azul, arquitectura cliente-servidor con PostgreSQL, despliegue en Google Cloud y metodología en Cascada) están en la sección “Requisitos adicionales derivados de la propuesta”.</p>
+<h1 id="casos-de-uso">4. Casos de uso</h1>
+<h2 id="lista-de-casos-de-uso">4.1 Lista de casos de uso</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Código</th>
+<th>Caso de uso</th>
+<th>Actor principal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="code">CU-01</td>
+<td>Crear cuenta</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-02</td>
+<td>Iniciar sesión con contraseña</td>
+<td>Usuario, Administrador</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-03</td>
+<td>Iniciar sesión con código SMS</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-04</td>
+<td>Recuperar contraseña</td>
+<td>Usuario</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-05</td>
+<td>Cerrar sesión</td>
+<td>Usuario, Administrador</td>
+</tr>
+<tr class="even">
+<td class="code">CU-06</td>
+<td>Realizar un tutorial</td>
+<td>Usuario</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-07</td>
+<td>Presentar el quiz de redes sociales</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-08</td>
+<td>Gestionar contactos de emergencia y llamar</td>
+<td>Usuario</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-09</td>
+<td>Verificar un enlace sospechoso</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-10</td>
+<td>Consultar estafas y privacidad</td>
+<td>Usuario</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-11</td>
+<td>Buscar el significado de una palabra</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-12</td>
+<td>Explorar aplicaciones útiles</td>
+<td>Usuario</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-13</td>
+<td>Escuchar Radio TecnoGuía</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-14</td>
+<td>Jugar juegos educativos</td>
+<td>Usuario</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-15</td>
+<td>Buscar lugares y rutas en el mapa</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-16</td>
+<td>Configurar la accesibilidad</td>
+<td>Usuario</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-17</td>
+<td>Consultar a TecnoIA</td>
+<td>Usuario</td>
+</tr>
+<tr class="even">
+<td class="code">CU-18</td>
+<td>Consultar el resumen del sistema</td>
+<td>Administrador</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-19</td>
+<td>Administrar usuarios</td>
+<td>Administrador</td>
+</tr>
+<tr class="even">
+<td class="code">CU-20</td>
+<td>Consultar el registro de actividades</td>
+<td>Administrador</td>
+</tr>
+<tr class="odd">
+<td class="code">CU-21</td>
+<td>Gestionar tutoriales y quizzes</td>
+<td>Administrador</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="descripción-detallada">4.2 Descripción detallada</h2>
+<div class="story"><h3 id="cu-01-crear-cuenta">CU-01 · Crear cuenta</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario nuevo.</li>
+<li><strong>Precondiciones:</strong> el celular no está registrado.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>El actor abre “Crear cuenta” desde el inicio de sesión.</li>
+<li>Escribe nombre, celular, contraseña y confirmación.</li>
+<li>Pulsa “Crear cuenta”.</li>
+<li>El sistema valida los datos, crea la cuenta con rol usuario y estado activo, y registra la actividad “Cuenta creada”.</li>
+<li>Muestra un mensaje de éxito y permite iniciar sesión.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: nombre vacío, celular que no tiene 10 dígitos, contraseña de menos de 6 caracteres o contraseñas distintas: el formulario no envía y muestra el error junto al campo.</li>
+<li>A2: el celular ya existe: el sistema responde 409 “Ya existe una cuenta con ese número de celular.”</li>
+</ul></li>
+<li><strong>Postcondiciones:</strong> cuenta creada y actividad registrada.</li>
+</ul>
+</div><div class="story"><h3 id="cu-02-iniciar-sesión-con-contraseña">CU-02 · Iniciar sesión con contraseña</h3>
+<ul>
+<li><strong>Actores:</strong> Usuario o Administrador.</li>
+<li><strong>Precondiciones:</strong> la cuenta existe y está activa. Si se usa el celular, este y el servidor están en la misma red.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>El actor abre TecnoGuía y escribe su celular y contraseña.</li>
+<li>Pulsa “Ingresar al Sistema”.</li>
+<li>El sistema valida las credenciales y crea un token de 8 horas.</li>
+<li>Guarda la sesión en el dispositivo y redirige según el rol (Inicio de usuario o Panel).</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: credenciales incorrectas: 401 “Celular o contraseña incorrectos.” sin cerrar el formulario.</li>
+<li>A2: cuenta inactiva: 403 “Esta cuenta está inactiva. Contacta a un administrador.”</li>
+<li>A3: servidor inaccesible: mensaje “No fue posible iniciar sesión.” (revisar IP, firewall y que el backend use –host 0.0.0.0).</li>
+</ul></li>
+<li><strong>Postcondiciones:</strong> actividad “Inicio de sesión” registrada.</li>
+</ul>
+</div><div class="story"><h3 id="cu-03-iniciar-sesión-con-código-sms">CU-03 · Iniciar sesión con código SMS</h3>
+<ul>
+<li><strong>Actores:</strong> Usuario; Servicio SMS.</li>
+<li><strong>Precondiciones:</strong> el actor tiene un celular colombiano de 10 dígitos que empieza por 3.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>El actor escribe su celular y pide el código.</li>
+<li>El sistema normaliza el número (+57), genera un código de 6 dígitos, lo guarda con hash y lo envía por SMS (vence en 5 minutos).</li>
+<li>El actor escribe el código.</li>
+<li>El sistema lo verifica, marca el código como usado y entrega el token.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: número inválido: 400 “Escribe un celular colombiano de 10 dígitos…”</li>
+<li>A2: segundo pedido antes de 60 s: 429 “Espera 60 segundos antes de pedir otro código.”</li>
+<li>A3: código vencido o inexistente: 400; código incorrecto: 400; más de 5 intentos: 429.</li>
+<li>A4: celular sin cuenta: el sistema responde “requiere_nombre”; el actor escribe su nombre y se crea la cuenta (actividad “Cuenta creada con celular”).</li>
+<li>A5: sin credenciales de Twilio: en modo prueba el código sale en la terminal del servidor; con OTP_MODO_PRUEBA=false no se envía.</li>
+</ul></li>
+<li><strong>Postcondiciones:</strong> actividad “Inicio de sesión con celular” registrada.</li>
+<li><strong>Estado:</strong> no implementado en el código final. No hay ruta de inicio de sesión por SMS; los códigos SMS se usan solo en CU-04.</li>
+</ul>
+</div><div class="story"><h3 id="cu-04-recuperar-contraseña">CU-04 · Recuperar contraseña</h3>
+<ul>
+<li><strong>Actores:</strong> Usuario; Servicio SMS.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>En el inicio de sesión pulsa “¿Olvidaste tu contraseña?” y escribe su celular.</li>
+<li>El sistema responde siempre con un mensaje genérico.</li>
+<li>Si la cuenta existe y está activa, genera un código de 6 dígitos, lo guarda con hash y lo envía por SMS (vence a los 5 minutos).</li>
+<li>El actor escribe el código y la nueva contraseña (mínimo 6 caracteres).</li>
+<li>El sistema verifica el código, lo marca como usado y entrega un token de recuperación de 15 minutos.</li>
+<li>El sistema actualiza el hash de la contraseña y el token deja de servir.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: código vencido o inexistente: 400 “El código venció o no existe. Pide uno nuevo.”</li>
+<li>A2: código incorrecto: 400 “El código no es correcto.”; más de 5 intentos: 429 “Demasiados intentos. Pide un código nuevo.”</li>
+<li>A3: segundo pedido antes de 60 segundos: el sistema no envía otro código y muestra el mismo mensaje genérico.</li>
+<li>A4: token vencido o ya usado: “El enlace de recuperación no es válido o expiró.” o “El enlace de recuperación ya fue usado.”</li>
+<li>A5: falla el envío del SMS: se registra el error en el servidor y el usuario ve el mismo mensaje genérico.</li>
+</ul></li>
+<li><strong>Postcondiciones:</strong> contraseña actualizada y actividad “Restableció su contraseña” registrada.</li>
+</ul>
+</div><div class="story"><h3 id="cu-05-cerrar-sesión">CU-05 · Cerrar sesión</h3>
+<ul>
+<li><strong>Actores:</strong> Usuario o Administrador.</li>
+<li><strong>Flujo principal:</strong> el actor pulsa “Cerrar Sesión”; el sistema elimina el token local y regresa a la pantalla de inicio.</li>
+<li><strong>Flujo alterno:</strong> si el token vence (8 horas) o es inválido, la siguiente acción borra la sesión y redirige al inicio de sesión.</li>
+</ul>
+</div><div class="story"><h3 id="cu-06-realizar-un-tutorial">CU-06 · Realizar un tutorial</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Precondiciones:</strong> sesión iniciada; el tutorial existe en el catálogo.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>El actor abre Tutoriales, filtra por red social (opcional) y elige uno.</li>
+<li>El sistema registra el tutorial “en progreso” y lee el paso 1 si la lectura automática está activa.</li>
+<li>El actor lee o escucha el paso, lo practica en su celular y pulsa “Ya lo hice”.</li>
+<li>Pulsa “Siguiente paso”; el sistema actualiza el porcentaje de avance.</li>
+<li>En el último paso, el sistema registra “completado”, muestra el resumen y guarda la actividad.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: no practica: “Siguiente paso” permanece deshabilitado.</li>
+<li>A2: orden de voz: “siguiente”, “listo”, “repetir” o “volver”; si dice “siguiente” sin practicar, responde “Primero practique el paso.”</li>
+<li>A3: sin conexión al guardar: el tutorial continúa y el avance se reintenta en el siguiente paso.</li>
+<li>A4: el navegador no soporta voz: los botones de voz aparecen deshabilitados.</li>
+<li>A5: repetir: reinicia desde el paso 1.</li>
+</ul></li>
+<li><strong>Postcondiciones:</strong> progreso guardado; la tarjeta muestra “Completado” y “Repasar”.</li>
+</ul>
+</div><div class="story"><h3 id="cu-07-presentar-el-quiz-de-redes-sociales">CU-07 · Presentar el quiz de redes sociales</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Precondiciones:</strong> sesión iniciada.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>El actor abre el quiz desde Inicio o desde la tarjeta Quiz de Tutoriales.</li>
+<li>El sistema mezcla preguntas y opciones para este intento.</li>
+<li>El actor elige una opción; el sistema muestra si es correcta y la explicación.</li>
+<li>Pulsa “Siguiente” (la respuesta ya no cambia) y repite hasta la pregunta 20.</li>
+<li>Pulsa “Finalizar”; el sistema calcula el puntaje, actualiza el mejor puntaje del dispositivo, guarda el resultado y marca el quiz como completado.</li>
+<li>Muestra puntaje, mensaje según el porcentaje y mejor puntaje.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: pausa: “Pausar” oculta la pregunta hasta pulsar “Continuar”.</li>
+<li>A2: “Anterior” muestra la pregunta previa con su respuesta y explicación.</li>
+<li>A3: error al guardar: “No se pudo guardar el resultado en el servidor. Revisa tu conexión.” El puntaje sigue visible.</li>
+<li>A4: “Volver a intentar” genera un nuevo orden; “Repasar tutoriales” lleva a Tutoriales.</li>
+</ul></li>
+<li><strong>Postcondiciones:</strong> resultado en resultados_quiz, progreso del quiz en “completado” y actividad “Completó el quiz con X/20”.</li>
+</ul>
+</div><div class="story"><h3 id="cu-08-gestionar-contactos-de-emergencia-y-llamar">CU-08 · Gestionar contactos de emergencia y llamar</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>El actor abre Emergencia y ve el botón grande para llamar al 123.</li>
+<li>Agrega un contacto con nombre, teléfono y parentesco.</li>
+<li>El sistema valida y guarda el contacto; registra la actividad.</li>
+<li>El actor llama a un contacto o a una línea nacional desde la lista.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: campos vacíos: 400 “El nombre y el teléfono son obligatorios.”</li>
+<li>A2: eliminar: solo se eliminan contactos propios; si no le pertenece, 404 “Contacto no encontrado.”</li>
+</ul></li>
+</ul>
+</div><div class="story"><h3 id="cu-09-verificar-un-enlace-sospechoso">CU-09 · Verificar un enlace sospechoso</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong> el actor pega un enlace; el sistema lo analiza en el navegador (marca imitada, dominio oficial, acortador, terminación sospechosa) y muestra el semáforo con una explicación sencilla y qué hacer antes de abrirlo.</li>
+<li><strong>Flujo alterno:</strong> si el texto no tiene forma de enlace válido, el sistema pide revisar lo escrito.</li>
+</ul>
+</div><div class="story"><h3 id="cu-10-consultar-estafas-y-privacidad">CU-10 · Consultar estafas y privacidad</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong> el actor abre “Evita estafas” o “Escudo de privacidad”, recorre las tarjetas y, si lo desea, aumenta la letra, activa alto contraste o pulsa leer en voz alta.</li>
+<li><strong>Flujo alterno:</strong> si el navegador no soporta voz, el contenido sigue disponible en texto.</li>
+</ul>
+</div><div class="story"><h3 id="cu-11-buscar-el-significado-de-una-palabra">CU-11 · Buscar el significado de una palabra</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong> el actor escribe una palabra (o un emoji) o elige una categoría; el sistema lista los términos coincidentes, primero los que empiezan con lo escrito, con explicación e ilustración; el actor puede escucharla.</li>
+<li><strong>Flujo alterno:</strong> sin coincidencias, muestra “No encontramos esa palabra” con sugerencias (WiFi, VPN, WhatsApp).</li>
+</ul>
+</div><div class="story"><h3 id="cu-12-explorar-aplicaciones-útiles">CU-12 · Explorar aplicaciones útiles</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong> el actor abre Aplicaciones, elige una ficha (Instagram, Facebook, WhatsApp, YouTube, TikTok o Google Maps) y lee para qué sirve y cómo empezar; desde la ficha puede ir al tutorial relacionado.</li>
+</ul>
+</div><div class="story"><h3 id="cu-13-escuchar-radio-tecnoguía">CU-13 · Escuchar Radio TecnoGuía</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong> el actor elige un episodio, reproduce el audio, lee los puntos clave y, si quiere, escucha el guion con la voz del navegador.</li>
+<li><strong>Flujo alterno:</strong> si el archivo de audio no está disponible o no se puede reproducir, el actor puede usar la lectura en voz del guion.</li>
+</ul>
+</div><div class="story"><h3 id="cu-14-jugar-juegos-educativos">CU-14 · Jugar juegos educativos</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong> el actor abre Juegos, elige Sopa de letras, Adivina la pareja o Adivina la app y juega con ratón, toque o teclado; al ganar, el sistema lee el resultado y registra el progreso.</li>
+<li><strong>Flujo alterno:</strong> si falla el guardado del progreso, el juego sigue disponible.</li>
+</ul>
+</div><div class="story"><h3 id="cu-15-buscar-lugares-y-rutas-en-el-mapa">CU-15 · Buscar lugares y rutas en el mapa</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario; Servicios de mapas.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>El actor abre Mapa; el sistema pide permiso de ubicación.</li>
+<li>Elige una categoría o busca una dirección.</li>
+<li>El sistema muestra lugares en un radio de 5 km.</li>
+<li>Selecciona un lugar y el modo de viaje (carro, a pie o bicicleta); el sistema traza la ruta.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: sin permiso o sin soporte de geolocalización: usa el centro inicial (Bogotá) o permite buscar manualmente.</li>
+<li>A2: servicio de mapas no responde: muestra un mensaje de error sin cerrar la pantalla.</li>
+</ul></li>
+</ul>
+</div><div class="story"><h3 id="cu-16-configurar-la-accesibilidad">CU-16 · Configurar la accesibilidad</h3>
+<ul>
+<li><strong>Actor:</strong> Usuario.</li>
+<li><strong>Flujo principal:</strong> el actor abre Configuración y cambia tamaño del texto (80 % a 160 %), modo oscuro, comandos de voz, lectura en voz alta o notificaciones; el sistema aplica el cambio de inmediato y lo guarda en el dispositivo.</li>
+</ul>
+</div><div class="story"><h3 id="cu-17-consultar-a-tecnoia">CU-17 · Consultar a TecnoIA</h3>
+<ul>
+<li><strong>Actores:</strong> Usuario; Servicio de IA.</li>
+<li><strong>Flujo principal:</strong> el actor escribe una pregunta sobre tecnología; el sistema la envía al modelo con las instrucciones de TecnoIA y muestra la respuesta en lenguaje sencillo.</li>
+<li><strong>Flujos alternos:</strong> mensaje vacío, 400 “El mensaje está vacío.”; servicio no disponible, 500 “Error al comunicarse con OpenAI.”</li>
+<li><strong>Nota:</strong> el servicio existe en el backend sin pantalla propia; el inicio del usuario carga un chat externo de Botpress.</li>
+</ul>
+</div><div class="story"><h3 id="cu-18-consultar-el-resumen-del-sistema">CU-18 · Consultar el resumen del sistema</h3>
+<ul>
+<li><strong>Actor:</strong> Administrador.</li>
+<li><strong>Flujo principal:</strong> el administrador abre el Panel y ve total de usuarios, activos, administradores, actividades y las 10 acciones más recientes.</li>
+<li><strong>Flujo alterno:</strong> un usuario sin rol de administrador recibe 403 “No tienes permiso para esta sección.”</li>
+</ul>
+</div><div class="story"><h3 id="cu-19-administrar-usuarios">CU-19 · Administrar usuarios</h3>
+<ul>
+<li><strong>Actor:</strong> Administrador.</li>
+<li><strong>Flujo principal:</strong>
+<ol type="1">
+<li>Abre Usuarios, busca o filtra la lista y entra al detalle de un usuario.</li>
+<li>Pulsa Editar, cambia nombre, correo, celular o estado y guarda.</li>
+<li>El sistema valida, guarda y registra la actividad “Editó al usuario …”.</li>
+</ol></li>
+<li><strong>Flujos alternos:</strong>
+<ul>
+<li>A1: desactivarse a sí mismo: 400 “No puedes desactivar tu propia cuenta de administrador.”</li>
+<li>A2: correo de otro usuario: 409 “Ese correo ya está registrado por otro usuario.”</li>
+<li>A3: eliminar usuario: permitido, salvo la propia cuenta (400).</li>
+<li>A4: usuario inexistente: 404 “Usuario no encontrado.”</li>
+</ul></li>
+</ul>
+</div><div class="story"><h3 id="cu-20-consultar-el-registro-de-actividades">CU-20 · Consultar el registro de actividades</h3>
+<ul>
+<li><strong>Actor:</strong> Administrador.</li>
+<li><strong>Flujo principal:</strong> el administrador abre Actividades y ve la lista completa con usuario, correo, acción, fecha y hora.</li>
+</ul>
+</div><div class="story"><h3 id="cu-21-gestionar-tutoriales-y-quizzes">CU-21 · Gestionar tutoriales y quizzes</h3>
+<ul>
+<li><strong>Actor:</strong> Administrador (y, según la propuesta, Editor de contenido).</li>
+<li><strong>Flujo principal:</strong> el administrador abre Tutoriales o Quizzes, crea o elimina un tutorial, o agrega una pregunta con sus respuestas y la correcta; el sistema guarda y publica el cambio.</li>
+<li><strong>Flujos alternos:</strong> slug con caracteres no permitidos (solo minúsculas, números, guion y guion bajo); tutorial con progreso: debe desactivarse y no eliminarse, para conservar el historial.</li>
+<li><strong>Nota:</strong> las pantallas y los servicios /api/admin/tutoriales, /api/admin/quizzes y /api/admin/preguntas existen. Eliminar un tutorial lo borra junto con el progreso de los usuarios (eliminación en cascada), sin pedir desactivarlo antes; el servicio de preguntas crea el quiz si el slug no existe.</li>
+</ul>
+</div><h1 id="historias-de-usuario">5. Historias de usuario</h1>
+<p>Formato: <strong>Como</strong> [rol] <strong>quiero</strong> [acción] <strong>para</strong> [beneficio]. Cada historia tiene criterios de aceptación (CA) y prioridad MoSCoW.</p>
+<h2 id="épica-1-acceso-a-la-plataforma">Épica 1 – Acceso a la plataforma</h2>
+<div class="story"><h3 id="hu-01-crear-una-cuenta">HU-01 · Crear una cuenta</h3>
+<p><strong>Como</strong> persona nueva <strong>quiero</strong> registrarme con mi nombre, celular y contraseña <strong>para</strong> guardar mi avance.</p>
+<ul>
+<li>CA1: la contraseña tiene mínimo 6 caracteres y debe coincidir con la confirmación; si no, se muestra el error antes de enviar.</li>
+<li>CA2: si el identificador ya existe, aparece un mensaje claro (409).</li>
+<li>CA3: todo registro nuevo tiene rol “usuario”; el rol nunca se recibe del formulario.</li>
+<li>CA4: tras registrarme puedo iniciar sesión con esos datos.</li>
+<li>Prioridad: Must. Relación: RF-01, RF-02, CU-01.</li>
+</ul>
+</div><div class="story"><h3 id="hu-02-iniciar-sesión-desde-el-celular">HU-02 · Iniciar sesión desde el celular</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> iniciar sesión desde mi teléfono <strong>para</strong> entrar a TecnoGuía sin computador.</p>
+<ul>
+<li>CA1: la pantalla se ve completa y sin desplazamiento lateral desde 360 px de ancho.</li>
+<li>CA2: los campos miden al menos 48 px de alto y no provocan zoom automático en iOS.</li>
+<li>CA3: el botón “Ingresar al Sistema” es visible sin desplazarse.</li>
+<li>CA4: si los datos son incorrectos, se muestra un mensaje y el formulario sigue abierto.</li>
+<li>CA5: el celular usa la misma IP del servidor para el API, no 127.0.0.1.</li>
+<li>Prioridad: Must. Relación: RF-03, RF-07, RF-59, CU-02.</li>
+</ul>
+</div><div class="story"><h3 id="hu-03-entrar-con-un-código-por-mensaje-de-texto">HU-03 · Entrar con un código por mensaje de texto</h3>
+<p><strong>Como</strong> usuario que no recuerda su contraseña <strong>quiero</strong> recibir un código por SMS <strong>para</strong> entrar sin escribir claves largas.</p>
+<ul>
+<li>CA1: acepto el celular con o sin espacios y con o sin +57.</li>
+<li>CA2: el código tiene 6 dígitos y vence a los 5 minutos.</li>
+<li>CA3: puedo pedir otro código solo después de 60 segundos.</li>
+<li>CA4: tras 5 intentos fallidos debo pedir un código nuevo.</li>
+<li>CA5: si es mi primera vez, el sistema me pide mi nombre y crea la cuenta.</li>
+<li>Prioridad: Should. Relación: RF-04, RF-05, CU-03. Estado: pendiente (sin ruta de inicio de sesión por SMS).</li>
+</ul>
+</div><div class="story"><h3 id="hu-04-recuperar-mi-contraseña">HU-04 · Recuperar mi contraseña</h3>
+<p><strong>Como</strong> usuario que olvidó su contraseña <strong>quiero</strong> recibir un código por SMS <strong>para</strong> crear una nueva.</p>
+<ul>
+<li>CA1: la respuesta es igual exista o no la cuenta.</li>
+<li>CA2: el código tiene 6 dígitos, vence a los 5 minutos y puedo pedir otro solo después de 60 segundos.</li>
+<li>CA3: tras 5 intentos fallidos debo pedir un código nuevo.</li>
+<li>CA4: después de escribir el código correcto puedo crear mi nueva contraseña (mínimo 6 caracteres) y el código no se puede reusar.</li>
+<li>Prioridad: Must. Relación: RF-08, RF-09, CU-04.</li>
+</ul>
+</div><div class="story"><h3 id="hu-05-cerrar-sesión">HU-05 · Cerrar sesión</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> cerrar sesión <strong>para</strong> que nadie entre a mi cuenta en un celular compartido.</p>
+<ul>
+<li>CA1: al cerrar sesión se elimina el token local y se vuelve a la pantalla de inicio.</li>
+<li>CA2: si el token vence, la siguiente acción me lleva al inicio de sesión.</li>
+<li>Prioridad: Must. Relación: RF-10, RF-11, CU-05.</li>
+</ul>
+</div><h2 id="épica-2-aprender-con-tutoriales">Épica 2 – Aprender con tutoriales</h2>
+<div class="story"><h3 id="hu-06-elegir-un-tutorial-por-red-social">HU-06 · Elegir un tutorial por red social</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> filtrar los tutoriales por red social <strong>para</strong> aprender lo que más necesito.</p>
+<ul>
+<li>CA1: los filtros se desplazan horizontalmente en el celular sin romper el diseño.</li>
+<li>CA2: cada tarjeta muestra red, título, descripción y duración.</li>
+<li>CA3: la opción “Quiz” muestra solo la tarjeta del quiz.</li>
+<li>Prioridad: Must. Relación: RF-13, RF-14.</li>
+</ul>
+</div><div class="story"><h3 id="hu-07-seguir-un-tutorial-paso-a-paso">HU-07 · Seguir un tutorial paso a paso</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> avanzar un paso a la vez y practicarlo <strong>para</strong> no perderme en la aplicación.</p>
+<ul>
+<li>CA1: no puedo pasar al siguiente paso sin pulsar “Ya lo hice”.</li>
+<li>CA2: un indicador muestra en qué paso voy (“Paso 2 de 3”).</li>
+<li>CA3: el botón “Siguiente paso” mide al menos 56 px de alto en el celular.</li>
+<li>Prioridad: Must. Relación: RF-15, CU-06.</li>
+</ul>
+</div><div class="story"><h3 id="hu-08-escuchar-el-paso-en-voz-alta">HU-08 · Escuchar el paso en voz alta</h3>
+<p><strong>Como</strong> usuario con baja visión <strong>quiero</strong> que la aplicación lea cada paso <strong>para</strong> seguir el tutorial sin leer la pantalla.</p>
+<ul>
+<li>CA1: al entrar a un paso se lee automáticamente si la lectura está activa.</li>
+<li>CA2: puedo detener la lectura con el botón “Detener”.</li>
+<li>CA3: si el navegador no soporta voz, el botón aparece deshabilitado y la página sigue funcionando.</li>
+<li>Prioridad: Should. Relación: RF-16, RNF-03.</li>
+</ul>
+</div><div class="story"><h3 id="hu-09-controlar-el-tutorial-con-la-voz">HU-09 · Controlar el tutorial con la voz</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> decir “siguiente”, “listo”, “repetir” o “volver” <strong>para</strong> no tener que tocar la pantalla.</p>
+<ul>
+<li>CA1: el micrófono solo se activa al pulsar “Dar una orden de voz”.</li>
+<li>CA2: si no se reconoce la orden, el sistema no avanza.</li>
+<li>CA3: decir “siguiente” sin haber practicado responde “Primero practique el paso.”</li>
+<li>Prioridad: Could. Relación: RF-17.</li>
+</ul>
+</div><div class="story"><h3 id="hu-10-guardar-mi-avance">HU-10 · Guardar mi avance</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> que la plataforma recuerde qué tutoriales terminé <strong>para</strong> retomarlos después.</p>
+<ul>
+<li>CA1: al abrir un tutorial se registra “en progreso”.</li>
+<li>CA2: al terminar el último paso se registra “completado” y la tarjeta muestra “Completado”.</li>
+<li>CA3: sin conexión, el tutorial sigue funcionando y el avance se reintenta en el siguiente paso.</li>
+<li>CA4: puedo pulsar “Repasar” o “Repetir tutorial” para empezar de nuevo.</li>
+<li>Prioridad: Must. Relación: RF-18, RF-19.</li>
+</ul>
+</div><h2 id="épica-3-quiz-de-redes-sociales">Épica 3 – Quiz de redes sociales</h2>
+<div class="story"><h3 id="hu-11-responder-el-quiz">HU-11 · Responder el quiz</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> responder preguntas de opción múltiple y ver la explicación <strong>para</strong> entender mis errores.</p>
+<ul>
+<li>CA1: hay 20 preguntas sobre Instagram, Facebook, TikTok, WhatsApp y YouTube.</li>
+<li>CA2: al elegir una opción veo si es correcta y su explicación; no puedo cambiarla.</li>
+<li>CA3: “Siguiente” se activa solo después de responder.</li>
+<li>CA4: se muestra la racha de aciertos cuando es mayor a 1.</li>
+<li>Prioridad: Must. Relación: RF-21, RF-23, RF-25.</li>
+</ul>
+</div><div class="story"><h3 id="hu-12-orden-distinto-en-cada-intento">HU-12 · Orden distinto en cada intento</h3>
+<p><strong>Como</strong> usuario que repite el quiz <strong>quiero</strong> que preguntas y opciones cambien de lugar <strong>para</strong> no memorizar posiciones.</p>
+<ul>
+<li>CA1: cada intento muestra las 20 preguntas en orden aleatorio.</li>
+<li>CA2: las opciones también se mezclan.</li>
+<li>CA3: el puntaje se calcula con la respuesta correcta real, sin importar el orden mostrado.</li>
+<li>Prioridad: Must. Relación: RF-22.</li>
+</ul>
+</div><div class="story"><h3 id="hu-13-pausar-el-quiz-y-volver-atrás">HU-13 · Pausar el quiz y volver atrás</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> pausar y volver a la pregunta anterior <strong>para</strong> atender algo y revisar lo que respondí.</p>
+<ul>
+<li>CA1: “Pausar” oculta la pregunta y muestra “Quiz en pausa”; “Continuar” regresa exactamente donde quedé.</li>
+<li>CA2: en pausa no puedo elegir opciones.</li>
+<li>CA3: “← Anterior” está deshabilitado en la primera pregunta y, al usarlo, veo mi respuesta y la explicación sin poder cambiarla.</li>
+<li>Prioridad: Should. Relación: RF-24.</li>
+</ul>
+</div><div class="story"><h3 id="hu-14-ver-y-guardar-mi-resultado">HU-14 · Ver y guardar mi resultado</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> ver mi puntaje y que quede registrado <strong>para</strong> conocer mi avance.</p>
+<ul>
+<li>CA1: al finalizar veo el puntaje (por ejemplo 14/20) y un mensaje según el porcentaje.</li>
+<li>CA2: se guarda el mejor puntaje en el dispositivo y el resultado en el servidor.</li>
+<li>CA3: si el envío falla, veo “No se pudo guardar el resultado en el servidor. Revisa tu conexión.”</li>
+<li>CA4: puedo consultar mis últimos 20 resultados.</li>
+<li>Prioridad: Must. Relación: RF-26, RF-27, RF-28.</li>
+</ul>
+</div><div class="story"><h3 id="hu-15-volver-a-intentar-el-quiz">HU-15 · Volver a intentar el quiz</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> reintentar <strong>para</strong> mejorar mi puntaje.</p>
+<ul>
+<li>CA1: “Volver a intentar” reinicia con un nuevo orden aleatorio.</li>
+<li>CA2: “Repasar tutoriales” me lleva a la pantalla de tutoriales.</li>
+<li>Prioridad: Should. Relación: RF-29.</li>
+</ul>
+</div><h2 id="épica-4-seguridad-y-ayuda-diaria">Épica 4 – Seguridad y ayuda diaria</h2>
+<div class="story"><h3 id="hu-16-llamar-rápido-en-una-emergencia">HU-16 · Llamar rápido en una emergencia</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> un botón grande para llamar al 123 y ver las líneas nacionales <strong>para</strong> pedir ayuda sin buscar números.</p>
+<ul>
+<li>CA1: el botón de llamada al 123 es grande y visible sin desplazarse.</li>
+<li>CA2: la pantalla lista Policía, Bomberos, Cruz Roja y otras líneas con enlace de llamada.</li>
+<li>Prioridad: Must. Relación: RF-30, CU-08.</li>
+</ul>
+</div><div class="story"><h3 id="hu-17-registrar-contactos-de-emergencia">HU-17 · Registrar contactos de emergencia</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> guardar a mis familiares con su teléfono <strong>para</strong> llamarlos con un toque.</p>
+<ul>
+<li>CA1: nombre y teléfono son obligatorios.</li>
+<li>CA2: puedo eliminar un contacto; solo veo y elimino los míos.</li>
+<li>CA3: puedo llamar al contacto desde la lista.</li>
+<li>Prioridad: Must. Relación: RF-31, RF-32, RF-33.</li>
+</ul>
+</div><div class="story"><h3 id="hu-18-identificar-enlaces-sospechosos">HU-18 · Identificar enlaces sospechosos</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> pegar un enlace y ver si es seguro <strong>para</strong> no caer en fraudes.</p>
+<ul>
+<li>CA1: el resultado usa un semáforo (verde, amarillo, rojo) con una explicación sencilla.</li>
+<li>CA2: se detectan marcas imitadas, acortadores y terminaciones sospechosas.</li>
+<li>CA3: la página explica qué hacer antes de abrir el enlace.</li>
+<li>Prioridad: Should. Relación: RF-34, CU-09.</li>
+</ul>
+</div><div class="story"><h3 id="hu-19-conocer-las-estafas-más-comunes">HU-19 · Conocer las estafas más comunes</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> ver tarjetas con estafas comunes <strong>para</strong> reconocerlas a tiempo.</p>
+<ul>
+<li>CA1: incluye premios falsos, suplantación de familiares, mensajes bancarios falsos, clonación de WhatsApp, ofertas de empleo falsas, códigos QR falsos y falso soporte técnico.</li>
+<li>CA2: cada tarjeta permite aumentar la letra, activar alto contraste y leer en voz alta.</li>
+<li>Prioridad: Should. Relación: RF-35, RF-36.</li>
+</ul>
+</div><div class="story"><h3 id="hu-20-proteger-mi-privacidad">HU-20 · Proteger mi privacidad</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> aprender a configurar mi privacidad <strong>para</strong> controlar quién ve mis fotos y publicaciones.</p>
+<ul>
+<li>CA1: hay tarjetas sobre público, solo amigos, solo yo, ubicación en tiempo real, permisos de apps, verificación en dos pasos y revisión periódica.</li>
+<li>CA2: puedo escuchar cada tarjeta en voz alta.</li>
+<li>Prioridad: Should. Relación: RF-37.</li>
+</ul>
+</div><div class="story"><h3 id="hu-21-entender-palabras-de-internet">HU-21 · Entender palabras de internet</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> buscar el significado de términos como “stories”, “hashtag” o “VPN” <strong>para</strong> entender los mensajes que recibo.</p>
+<ul>
+<li>CA1: puedo buscar por palabra, alias o emoji, y filtrar por categoría.</li>
+<li>CA2: si no hay resultados, veo sugerencias.</li>
+<li>CA3: puedo escuchar la explicación.</li>
+<li>Prioridad: Could. Relación: RF-38, CU-11.</li>
+</ul>
+</div><div class="story"><h3 id="hu-22-conocer-aplicaciones-útiles">HU-22 · Conocer aplicaciones útiles</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> ver fichas de las apps más comunes <strong>para</strong> saber para qué sirve cada una.</p>
+<ul>
+<li>CA1: hay fichas de Instagram, Facebook, WhatsApp, YouTube, TikTok y Google Maps.</li>
+<li>Prioridad: Could. Relación: RF-39.</li>
+</ul>
+</div><div class="story"><h3 id="hu-23-escuchar-radio-y-jugar-para-aprender">HU-23 · Escuchar radio y jugar para aprender</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> escuchar episodios y jugar <strong>para</strong> aprender de forma amena.</p>
+<ul>
+<li>CA1: hay 4 episodios con audio, puntos clave y lectura del guion.</li>
+<li>CA2: hay tres juegos: Sopa de letras, Adivina la pareja y Adivina la app.</li>
+<li>CA3: los juegos se pueden usar con el teclado y al ganar se lee el resultado en voz alta.</li>
+<li>Prioridad: Could. Relación: RF-40, RF-41.</li>
+</ul>
+</div><div class="story"><h3 id="hu-24-encontrar-lugares-cercanos">HU-24 · Encontrar lugares cercanos</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> ver en un mapa hospitales, bancos, bibliotecas y otros servicios cercanos <strong>para</strong> llegar fácilmente.</p>
+<ul>
+<li>CA1: el sistema pide permiso de ubicación y, si no lo doy, permite buscar una dirección.</li>
+<li>CA2: puedo filtrar por categoría y ver lugares en un radio de 5 km.</li>
+<li>CA3: puedo ver la ruta en carro, a pie o en bicicleta.</li>
+<li>Prioridad: Could. Relación: RF-42, CU-15.</li>
+</ul>
+</div><div class="story"><h3 id="hu-25-ajustar-la-aplicación-a-mi-vista">HU-25 · Ajustar la aplicación a mi vista</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> agrandar el texto y usar modo oscuro <strong>para</strong> leer con comodidad.</p>
+<ul>
+<li>CA1: el tamaño del texto va de 80 % a 160 %.</li>
+<li>CA2: los cambios se aplican al instante y se recuerdan en ese dispositivo.</li>
+<li>Prioridad: Should. Relación: RF-44, CU-16.</li>
+</ul>
+</div><div class="story"><h3 id="hu-26-consultar-a-tecnoia">HU-26 · Consultar a TecnoIA</h3>
+<p><strong>Como</strong> usuario <strong>quiero</strong> hacer preguntas sobre tecnología en lenguaje sencillo <strong>para</strong> resolver dudas sin llamar a alguien.</p>
+<ul>
+<li>CA1: solo usuarios con sesión iniciada pueden usar el chat.</li>
+<li>CA2: si el servicio de IA falla, veo un mensaje de error sin cerrar la página.</li>
+<li>Prioridad: Could (falta la pantalla). Relación: RF-43, CU-17.</li>
+</ul>
+</div><h2 id="épica-5-administración">Épica 5 – Administración</h2>
+<div class="story"><h3 id="hu-27-ver-el-resumen-del-sistema">HU-27 · Ver el resumen del sistema</h3>
+<p><strong>Como</strong> administrador <strong>quiero</strong> ver cuántos usuarios hay y la actividad reciente <strong>para</strong> vigilar el uso de la plataforma.</p>
+<ul>
+<li>CA1: el resumen muestra usuarios, activos, administradores y total de actividades.</li>
+<li>CA2: un usuario sin rol de administrador recibe 403.</li>
+<li>Prioridad: Must. Relación: RF-46, CU-18.</li>
+</ul>
+</div><div class="story"><h3 id="hu-28-administrar-usuarios">HU-28 · Administrar usuarios</h3>
+<p><strong>Como</strong> administrador <strong>quiero</strong> buscar, editar, activar, desactivar o eliminar usuarios <strong>para</strong> mantener la plataforma segura.</p>
+<ul>
+<li>CA1: no puedo desactivar ni eliminar mi propia cuenta.</li>
+<li>CA2: no puedo usar un correo o un celular que ya pertenece a otro usuario (409).</li>
+<li>CA3: un usuario inactivo no puede iniciar sesión.</li>
+<li>Prioridad: Must. Relación: RF-47 a RF-50, CU-19.</li>
+</ul>
+</div><div class="story"><h3 id="hu-29-consultar-la-actividad-de-los-usuarios">HU-29 · Consultar la actividad de los usuarios</h3>
+<p><strong>Como</strong> administrador <strong>quiero</strong> ver el historial de acciones <strong>para</strong> dar seguimiento al avance de cada persona.</p>
+<ul>
+<li>CA1: se listan inicios de sesión, cuentas creadas, tutoriales y quizzes completados, contactos agregados y cambios de contraseña, con fecha y hora.</li>
+<li>Prioridad: Should. Relación: RF-51, RF-52, CU-20.</li>
+</ul>
+</div><div class="story"><h3 id="hu-30-gestionar-tutoriales-y-quizzes">HU-30 · Gestionar tutoriales y quizzes</h3>
+<p><strong>Como</strong> administrador (o editor de contenido) <strong>quiero</strong> crear tutoriales y preguntas de quiz <strong>para</strong> mantener el contenido actualizado.</p>
+<ul>
+<li>CA1: el slug solo admite minúsculas, números, guion y guion bajo.</li>
+<li>CA2: los cambios se reflejan en la pantalla de tutoriales.</li>
+<li>CA3: un tutorial con progreso registrado no se elimina; se marca como inactivo (no se cumple: el servicio actual lo elimina junto con el progreso).</li>
+<li>Prioridad: Could (fase siguiente). Relación: RF-53, RF-54, RF-62, CU-21.</li>
+</ul>
+</div><h1 id="matriz-de-trazabilidad">6. Matriz de trazabilidad</h1>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Caso de uso</th>
+<th>Historias</th>
+<th>Requisitos funcionales</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CU-01 Crear cuenta</td>
+<td class="code">HU-01</td>
+<td>RF-01, RF-02</td>
+</tr>
+<tr class="even">
+<td>CU-02 Iniciar sesión</td>
+<td class="code">HU-02</td>
+<td>RF-03, RF-06, RF-07, RF-12, RF-59</td>
+</tr>
+<tr class="odd">
+<td>CU-03 Iniciar con SMS</td>
+<td class="code">HU-03</td>
+<td>RF-04, RF-05</td>
+</tr>
+<tr class="even">
+<td>CU-04 Recuperar contraseña</td>
+<td class="code">HU-04</td>
+<td>RF-08, RF-09</td>
+</tr>
+<tr class="odd">
+<td>CU-05 Cerrar sesión</td>
+<td class="code">HU-05</td>
+<td>RF-10, RF-11</td>
+</tr>
+<tr class="even">
+<td>CU-06 Realizar tutorial</td>
+<td>HU-06 a HU-10</td>
+<td>RF-13 a RF-20</td>
+</tr>
+<tr class="odd">
+<td>CU-07 Presentar quiz</td>
+<td>HU-11 a HU-15</td>
+<td>RF-21 a RF-29</td>
+</tr>
+<tr class="even">
+<td>CU-08 Emergencia</td>
+<td>HU-16, HU-17</td>
+<td>RF-30 a RF-33</td>
+</tr>
+<tr class="odd">
+<td>CU-09 Verificar enlace</td>
+<td class="code">HU-18</td>
+<td class="code">RF-34</td>
+</tr>
+<tr class="even">
+<td>CU-10 Estafas y privacidad</td>
+<td>HU-19, HU-20</td>
+<td>RF-35 a RF-37</td>
+</tr>
+<tr class="odd">
+<td>CU-11 Traductor</td>
+<td class="code">HU-21</td>
+<td class="code">RF-38</td>
+</tr>
+<tr class="even">
+<td>CU-12 Aplicaciones</td>
+<td class="code">HU-22</td>
+<td class="code">RF-39</td>
+</tr>
+<tr class="odd">
+<td>CU-13 Radio y CU-14 Juegos</td>
+<td class="code">HU-23</td>
+<td>RF-40, RF-41</td>
+</tr>
+<tr class="even">
+<td>CU-15 Mapa</td>
+<td class="code">HU-24</td>
+<td class="code">RF-42</td>
+</tr>
+<tr class="odd">
+<td>CU-16 Configuración</td>
+<td class="code">HU-25</td>
+<td class="code">RF-44</td>
+</tr>
+<tr class="even">
+<td>CU-17 TecnoIA</td>
+<td class="code">HU-26</td>
+<td>RF-43, RF-60, RF-61</td>
+</tr>
+<tr class="odd">
+<td>CU-18 Resumen</td>
+<td class="code">HU-27</td>
+<td class="code">RF-46</td>
+</tr>
+<tr class="even">
+<td>CU-19 Administrar usuarios</td>
+<td class="code">HU-28</td>
+<td>RF-47 a RF-50</td>
+</tr>
+<tr class="odd">
+<td>CU-20 Actividades</td>
+<td class="code">HU-29</td>
+<td>RF-51, RF-52</td>
+</tr>
+<tr class="even">
+<td>CU-21 Tutoriales y quizzes (admin)</td>
+<td class="code">HU-30</td>
+<td>RF-53, RF-54, RF-62</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="hallazgos-técnicos-para-el-equipo">7. Hallazgos técnicos para el equipo</h1>
+<p>Se revisó el repositorio final (commit 3790d54) contra esta documentación. Frente a la versión 4.0, el código ya agregó los servicios de administración de tutoriales y quizzes, el guardado del resultado del quiz, la protección de rutas por rol en el frontend y sacó tecnoguia.db del control de versiones. Quedan estas diferencias; conviene resolverlas antes de la entrega o la demostración.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>N.º</th>
+<th>Hallazgo</th>
+<th>Efecto</th>
+<th>Sugerencia</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>El servicio POST /api/quiz busca el quiz «quiz_redes_sociales» en la tabla quizzes, pero seed.py lo carga como un tutorial más y no crea esa fila.</td>
+<td>En una base nueva, guardar el resultado del quiz responde 404 hasta que un administrador cargue una pregunta con ese slug.</td>
+<td>Crear el quiz en seed.py o cargar sus preguntas desde el panel antes de usarlo.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>SECRET_KEY tiene un valor por defecto en el código y OTP_MODO_PRUEBA es «true» por omisión. El archivo tecnoguia.db ya no se versiona (.gitignore), pero sigue en el historial del repositorio con datos de usuarios.</td>
+<td>Riesgo al publicar: sesiones que se pueden falsificar con la clave por defecto, códigos SMS que solo salen en la terminal y datos personales recuperables del historial.</td>
+<td>Definir una SECRET_KEY real, usar OTP_MODO_PRUEBA=false en producción y, si el repositorio es público, limpiar el historial y cambiar las contraseñas de esas cuentas.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>En App.jsx la ruta /inicio-usuario está declarada entre las rutas públicas (con el chat) y otra vez dentro del grupo protegido; gana la primera. RutaProtegida solo revisa el almacenamiento del navegador.</td>
+<td>La pantalla de inicio del usuario abre sin sesión. Los servicios sí validan el token en el servidor.</td>
+<td>Dejar solo la ruta protegida y montar ChatBot dentro de ella.</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>TecnoIA: el servicio POST /api/chat no tiene pantalla y su indicación es genérica («temas tecnológicos»). El inicio carga un chat externo de Botpress desde el componente ChatBot. La pantalla Historial está vacía.</td>
+<td>No hay certeza de que el asistente se limite a los temas de TecnoGuía; Historial no muestra nada.</td>
+<td>Confirmar la configuración de Botpress (o crear la pantalla del chat propio) y completar o retirar Historial.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Los pasos de los tutoriales y las preguntas del quiz están escritos en el frontend. seed.py carga los 13 tutoriales y el quiz, pero no los pasos ni las preguntas; esas tablas solo se llenan desde el panel (preguntas) o quedan vacías (pasos).</td>
+<td>El catálogo no se sirve desde la base de datos.</td>
+<td>Servir tutoriales y preguntas desde la base de datos.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Existen los servicios /api/preferencias y /api/lugares y sus tablas, pero el frontend guarda las preferencias en el navegador y el mapa no guarda lugares. El detector de enlaces, las estafas, la privacidad, la radio y el traductor usan solo contenido local.</td>
+<td>Esas tablas y servicios no se usan.</td>
+<td>Conectar las pantallas o dejarlos como trabajo futuro.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Faltan los archivos de audio de Radio (/audio/episodio-N.mp3) y las imágenes de los tutoriales (solo hay un LEEME en public/img/tutoriales).</td>
+<td>Los episodios no se reproducen en audio.</td>
+<td>Agregar los archivos o retirar las referencias.</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>La carpeta docs del repositorio (v2.1) habla de correo y numera los casos de uso UC-01 a UC-10, y README_RED.txt todavía menciona la recuperación por correo. La propuesta pide PostgreSQL; el código usa SQLite por defecto y MySQL con DB_URL.</td>
+<td>Confusión al instalar y al revisar.</td>
+<td>Reemplazar docs por esta versión, actualizar el README y aclarar que PostgreSQL requiere agregar su controlador.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>La carpeta backend/server contiene un servidor Node (index.js) para recuperar la contraseña con Twilio Verify. Sus funciones buscarUsuarioPorTelefono y actualizarPassword son plantillas sin conectar, y la aplicación usa el flujo de FastAPI. El inicio de sesión por SMS (RF-04 y RF-05) no tiene ruta.</td>
+<td>Código duplicado que no se usa; esas funciones no están disponibles.</td>
+<td>Retirar backend/server o conectarlo; crear las rutas de SMS o retirarlas de la propuesta.</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>La propuesta define el rol Editor de contenido; el código solo tiene usuario y admin.</td>
+<td>El editor no puede existir con permisos propios.</td>
+<td>Agregar el rol y limitar sus rutas al contenido.</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="diagramas-del-sistema">8. Diagramas del sistema</h1>
+<p>Los diagramas siguientes están hechos a partir del repositorio final y de la información de este documento. Sirven para revisar el diseño con el equipo y con el Product Owner.</p>
+<h2 id="arquitectura-cliente-servidor">8.1 Arquitectura cliente-servidor</h2>
+<figure class="diagram" id="fig-arquitectura">
+<svg aria-labelledby="tArquitecturaclientes dArquitecturaclientes" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 526" xmlns="http://www.w3.org/2000/svg"><title id="tArquitecturaclientes">Arquitectura cliente-servidor de TecnoGuía</title><desc id="dArquitecturaclientes">El navegador con React se comunica por HTTPS con el servidor FastAPI, que usa una base de datos relacional y servicios externos: OpenAI, Twilio, Botpress y OpenStreetMap.</desc><defs><marker id="arArquitecturaclientes" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbArquitecturaclientes" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><rect class="dash" height="400" rx="16" width="360" x="212" y="68"></rect><text class="ts" x="228" y="90">Google Cloud (despliegue objetivo · RNF-28 pendiente)</text><rect class="ors" height="70" rx="10" width="150" x="16" y="150"></rect><text class="tb c" x="91" y="176">Adulto mayor</text><text class="tb c" x="91" y="196">Administrador</text><text class="tm c" x="91" y="244">celular o PC</text><rect class="bls" height="120" rx="10" width="320" x="232" y="104"></rect><text class="tb c" x="392" y="130">Frontend (navegador)</text><text class="tm c" x="392" y="154">React 18 · Vite 6 · React Router 6</text><text class="tm c" x="392" y="171">Axios · Tailwind 4 · Leaflet · lucide</text><text class="tm c" x="392" y="188">Web Speech API (voz)</text><rect class="bl" height="100" rx="10" width="320" x="232" y="262"></rect><text class="tw c" x="392" y="288">Servidor API · FastAPI</text><text class="c" style="fill:#fff;font:400 13px var(--font)" x="392" y="312">auth · tutoriales · quiz · contactos · admin · chat</text><text class="c" style="fill:#fff;font:400 13px var(--font)" x="392" y="332">JWT 8 h · roles · SQLAlchemy 2</text><text class="c" style="fill:#fff;font:400 12px var(--font)" x="392" y="350">/api/health · /docs</text><rect class="ors" height="62" rx="10" width="320" x="232" y="392"></rect><text class="tb c" x="392" y="418">Base de datos relacional</text><text class="tm c" x="392" y="438">SQLite por defecto · MySQL con DB_URL</text><rect class="box" height="350" rx="10" width="170" x="618" y="104"></rect><text class="tb c" x="703" y="130">Servicios externos</text><rect class="bls" height="62" rx="10" width="146" x="630" y="148"></rect><text class="tb c" x="703" y="174">OpenStreetMap</text><text class="ts c" x="703" y="194">mapas y rutas</text><rect class="bls" height="62" rx="10" width="146" x="630" y="222"></rect><text class="tb c" x="703" y="248">Botpress</text><text class="ts c" x="703" y="268">chat TecnoIA del inicio</text><rect class="bls" height="62" rx="10" width="146" x="630" y="296"></rect><text class="tb c" x="703" y="322">OpenAI</text><text class="ts c" x="703" y="342">servicio /api/chat</text><rect class="bls" height="62" rx="10" width="146" x="630" y="370"></rect><text class="tb c" x="703" y="396">Twilio</text><text class="ts c" x="703" y="416">SMS con código</text><line class="lnb" marker-end="url(#arbArquitecturaclientes)" marker-start="url(#arbArquitecturaclientes)" x1="166" x2="232" y1="185" y2="170"></line><text class="ts" x="170" y="158">HTTPS</text><text class="th" x="16" y="34">Arquitectura cliente-servidor</text><line class="lnb" marker-end="url(#arbArquitecturaclientes)" marker-start="url(#arbArquitecturaclientes)" x1="392" x2="392" y1="224" y2="262"></line><text class="ts" x="402" y="247">JSON · token JWT</text><line class="ln" marker-end="url(#arArquitecturaclientes)" marker-start="url(#arArquitecturaclientes)" x1="392" x2="392" y1="362" y2="392"></line><line class="ln" marker-end="url(#arArquitecturaclientes)" stroke-dasharray="6 4" x1="552" x2="630" y1="160" y2="179"></line><text class="ts" x="566" y="150">navegador</text><line class="ln" marker-end="url(#arArquitecturaclientes)" stroke-dasharray="6 4" x1="552" x2="630" y1="195" y2="253"></line><line class="ln" marker-end="url(#arArquitecturaclientes)" stroke-dasharray="6 4" x1="552" x2="630" y1="300" y2="327"></line><line class="ln" marker-end="url(#arArquitecturaclientes)" stroke-dasharray="6 4" x1="552" x2="630" y1="330" y2="401"></line><text class="ts" x="16" y="492">Fuente: repositorio (App.jsx, app.py, database.py) y RNF-27/RNF-28. Las líneas punteadas son integraciones</text><text class="ts" x="16" y="507">con terceros; el recuadro de Google Cloud aún no se realiza. PostgreSQL es la propuesta y no está en el</text><text class="ts" x="16" y="522">código.</text></svg>
+<figcaption>Figura 7. Arquitectura cliente-servidor de TecnoGuía.</figcaption>
+</figure>
+<p>El navegador (React) habla con el servidor FastAPI por HTTPS y JSON con token JWT. El servidor guarda los datos en la base relacional y consulta OpenAI y Twilio; el navegador consulta directamente OpenStreetMap y el chat de Botpress. El recuadro punteado muestra el despliegue objetivo en Google Cloud, que sigue pendiente (RNF-28).</p>
+<h2 id="casos-de-uso-por-módulo">8.2 Casos de uso por módulo</h2>
+<figure class="diagram" id="fig-cu">
+<svg aria-labelledby="tDiagramadecasosdeuso dDiagramadecasosdeuso" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 716" xmlns="http://www.w3.org/2000/svg"><title id="tDiagramadecasosdeuso">Diagrama de casos de uso por módulo</title><desc id="dDiagramadecasosdeuso">El usuario accede a siete grupos de casos de uso; el administrador a administración y acceso; servicios externos de SMS, correo, mapas e IA apoyan acceso, ayuda diaria y TecnoIA.</desc><defs><marker id="arDiagramadecasosdeuso" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbDiagramadecasosdeuso" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><rect class="box" height="640" rx="18" width="400" x="200" y="30"></rect><text class="th c" x="400" y="56">TecnoGuía</text><ellipse class="ors" cx="400" cy="112" rx="150" ry="32"></ellipse><text class="tb c" x="400" y="110">Administración</text><text class="ts c" x="400" y="129">CU-18 a CU-21</text><ellipse class="bls" cx="400" cy="196" rx="150" ry="32"></ellipse><text class="tb c" x="400" y="194">Acceso a la cuenta</text><text class="ts c" x="400" y="213">CU-01 a CU-05</text><ellipse class="bls" cx="400" cy="280" rx="150" ry="32"></ellipse><text class="tb c" x="400" y="278">Tutoriales</text><text class="ts c" x="400" y="297">CU-06</text><ellipse class="bls" cx="400" cy="364" rx="150" ry="32"></ellipse><text class="tb c" x="400" y="362">Quiz de redes sociales</text><text class="ts c" x="400" y="381">CU-07</text><ellipse class="bls" cx="400" cy="448" rx="150" ry="32"></ellipse><text class="tb c" x="400" y="446">Seguridad</text><text class="ts c" x="400" y="465">CU-08 a CU-10</text><ellipse class="bls" cx="400" cy="532" rx="150" ry="32"></ellipse><text class="tb c" x="400" y="530">Ayuda diaria</text><text class="ts c" x="400" y="549">CU-11 a CU-16</text><ellipse class="bls" cx="400" cy="616" rx="150" ry="32"></ellipse><text class="tb c" x="400" y="614">Consultar a TecnoIA</text><text class="ts c" x="400" y="633">CU-17</text><circle class="or" cx="80" cy="128" r="12"></circle><path class="ln" d="M80,140 v28 M60,150 h40 M80,168 l-16,26 M80,168 l16,26" stroke-width="2.4"></path><text class="tb c" x="80" y="214">Administrador</text><circle class="or" cx="80" cy="378" r="12"></circle><path class="ln" d="M80,390 v28 M60,400 h40 M80,418 l-16,26 M80,418 l16,26" stroke-width="2.4"></path><text class="tb c" x="80" y="464">Usuario</text><text class="ts c" x="80" y="484">(adulto mayor)</text><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="140" y2="112"></line><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="150" y2="196"></line><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="400" y2="196"></line><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="400" y2="280"></line><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="400" y2="364"></line><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="400" y2="448"></line><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="400" y2="532"></line><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" x1="110" x2="250" y1="400" y2="616"></line><rect class="box" height="52" rx="10" width="140" x="646" y="170"></rect><text class="tb c" x="716" y="192">Servicio SMS</text><text class="ts c" x="716" y="210">Twilio (recuperar clave)</text><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" stroke-dasharray="6 4" x1="646" x2="550" y1="196" y2="196"></line><rect class="box" height="52" rx="10" width="140" x="646" y="428"></rect><text class="tb c" x="716" y="450">Servicio de mapas</text><text class="ts c" x="716" y="468">OpenStreetMap</text><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" stroke-dasharray="6 4" x1="646" x2="550" y1="454" y2="532"></line><rect class="box" height="52" rx="10" width="140" x="646" y="596"></rect><text class="tb c" x="716" y="618">Servicio de IA</text><text class="ts c" x="716" y="636">OpenAI · Botpress</text><line class="ln" marker-end="url(#arDiagramadecasosdeuso)" stroke-dasharray="6 4" x1="646" x2="550" y1="622" y2="616"></line><text class="ts" x="16" y="700">Fuente: sección 4 (casos de uso CU-01 a CU-21). El administrador también inicia y cierra sesión (CU-02,</text><text class="ts" x="16" y="715">CU-05).</text></svg>
+<figcaption>Figura 8. Casos de uso agrupados por módulo y actores.</figcaption>
+</figure>
+<p>Los 21 casos de uso de la sección 4 quedan agrupados en siete módulos. El usuario participa en seis; el administrador, en administración y acceso; los servicios externos apoyan el acceso (SMS), la ayuda diaria (mapas) y TecnoIA.</p>
+<h2 id="modelo-de-datos">8.3 Modelo de datos</h2>
+<figure class="diagram" id="fig-er">
+<svg aria-labelledby="tModelodedatosdeTecno dModelodedatosdeTecno" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 918" xmlns="http://www.w3.org/2000/svg"><title id="tModelodedatosdeTecno">Modelo de datos de TecnoGuía</title><desc id="dModelodedatosdeTecno">Catorce tablas: usuarios se relaciona con progreso, resultados de quiz, contactos de emergencia, actividades, preferencias y lugares guardados; tutoriales tienen pasos; quizzes tienen preguntas y respuestas; codigos_otp guarda los códigos SMS por celular.</desc><defs><marker id="arModelodedatosdeTecno" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbModelodedatosdeTecno" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><path class="ln" d="M207,90 L178,90"></path><text class="ts" x="182" y="84">N</text><text class="ts" x="196" y="84">1</text><path class="ln" d="M568,90 L597,90"></path><text class="ts" x="572" y="84">1</text><text class="ts" x="586" y="84">N</text><path class="ln" d="M290.0,215 L290.0,250"></path><text class="ts" x="296.0" y="229">1</text><text class="ts" x="296.0" y="244">N</text><path class="ln" d="M485.0,158 L485.0,250"></path><text class="ts" x="491.0" y="172">1</text><text class="ts" x="491.0" y="244">N</text><path class="ln" d="M680.0,158 L680.0,250"></path><text class="ts" x="686.0" y="172">1</text><text class="ts" x="686.0" y="244">N</text><path class="ln" d="M680.0,368 L680.0,440"></path><text class="ts" x="686.0" y="382">1</text><text class="ts" x="686.0" y="434">N</text><path class="ln" d="M257,440 L257,387"></path><text class="ts" x="263" y="434">1</text><text class="ts" x="263" y="401">N</text><path class="ln" d="M373,480 L452,480 L452,387"></path><text class="ts" x="377" y="474">1</text><text class="ts" x="458" y="401">N</text><path class="ln" d="M207,520 L178,520"></path><text class="ts" x="196" y="514">1</text><text class="ts" x="182" y="514">N</text><path class="ln" d="M207,620 L178,620"></path><text class="ts" x="196" y="614">1</text><text class="ts" x="182" y="614">1</text><path class="ln" d="M373,600 L402,600"></path><text class="ts" x="377" y="594">1</text><text class="ts" x="391" y="594">N</text><path class="ln" d="M290.0,634 L290.0,700"></path><text class="ts" x="296.0" y="648">1</text><text class="ts" x="296.0" y="694">N</text><rect class="box" height="118" rx="8" width="166" x="12" y="40"></rect><path class="bl" d="M12,74 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="95.0" y="63">pasos_tutorial</text><text class="tb" x="24" y="94">PK id</text><text class="tb" x="24" y="113">FK tutorial_id</text><text class="tm" x="24" y="132">numero · texto</text><text class="tm" x="24" y="151">practica</text><rect class="box" height="175" rx="8" width="166" x="207" y="40"></rect><path class="bl" d="M207,74 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="290.0" y="63">tutoriales</text><text class="tb" x="219" y="94">PK id</text><text class="tm" x="219" y="113">slug (único)</text><text class="tm" x="219" y="132">titulo · red</text><text class="tm" x="219" y="151">descripcion · icono</text><text class="tm" x="219" y="170">duracion · resumen</text><text class="tm" x="219" y="189">seguridad · orden</text><text class="tm" x="219" y="208">publicado</text><rect class="box" height="118" rx="8" width="166" x="402" y="40"></rect><path class="bl" d="M402,74 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="485.0" y="63">quizzes</text><text class="tb" x="414" y="94">PK id</text><text class="tm" x="414" y="113">slug (único)</text><text class="tm" x="414" y="132">titulo · descripcion</text><text class="tm" x="414" y="151">publicado</text><rect class="box" height="118" rx="8" width="166" x="597" y="40"></rect><path class="bl" d="M597,74 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="680.0" y="63">preguntas_quiz</text><text class="tb" x="609" y="94">PK id</text><text class="tb" x="609" y="113">FK quiz_id</text><text class="tm" x="609" y="132">tema · orden</text><text class="tm" x="609" y="151">texto · explicacion</text><rect class="box" height="137" rx="8" width="166" x="207" y="250"></rect><path class="bl" d="M207,284 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="290.0" y="273">progreso_usuario</text><text class="tb" x="219" y="304">PK id</text><text class="tb" x="219" y="323">FK usuario_id</text><text class="tb" x="219" y="342">FK tutorial_id</text><text class="tm" x="219" y="361">estado · porcentaje</text><text class="tm" x="219" y="380">puntaje</text><rect class="box" height="137" rx="8" width="166" x="402" y="250"></rect><path class="bl" d="M402,284 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="485.0" y="273">resultados_quiz</text><text class="tb" x="414" y="304">PK id</text><text class="tb" x="414" y="323">FK usuario_id</text><text class="tb" x="414" y="342">FK quiz_id</text><text class="tm" x="414" y="361">puntaje · total</text><text class="tm" x="414" y="380">porcentaje · fecha</text><rect class="box" height="118" rx="8" width="166" x="597" y="250"></rect><path class="bl" d="M597,284 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="680.0" y="273">respuestas_quiz</text><text class="tb" x="609" y="304">PK id</text><text class="tb" x="609" y="323">FK pregunta_id</text><text class="tm" x="609" y="342">texto · orden</text><text class="tm" x="609" y="361">es_correcta</text><rect class="box" height="194" rx="8" width="166" x="207" y="440"></rect><path class="bl" d="M207,474 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="290.0" y="463">usuarios</text><text class="tb" x="219" y="494">PK id</text><text class="tm" x="219" y="513">nombre</text><text class="tm" x="219" y="532">correo (único)</text><text class="tm" x="219" y="551">telefono (único)</text><text class="tm" x="219" y="570">contrasena_hash</text><text class="tm" x="219" y="589">rol · estado</text><text class="tm" x="219" y="608">fecha_registro</text><text class="tm" x="219" y="627">codigo_hash</text><rect class="box" height="118" rx="8" width="166" x="12" y="456"></rect><path class="bl" d="M12,490 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="95.0" y="479">contactos_emergencia</text><text class="tb" x="24" y="510">PK id</text><text class="tb" x="24" y="529">FK usuario_id</text><text class="tm" x="24" y="548">nombre · telefono</text><text class="tm" x="24" y="567">parentesco</text><rect class="box" height="137" rx="8" width="166" x="597" y="440"></rect><path class="bl" d="M597,474 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="680.0" y="463">respuestas_usuario</text><text class="tb" x="609" y="494">PK id</text><text class="tb" x="609" y="513">FK resultado_id</text><text class="tb" x="609" y="532">FK pregunta_id</text><text class="tb" x="609" y="551">FK respuesta_id</text><text class="tm" x="609" y="570">es_correcta · fecha</text><rect class="box" height="156" rx="8" width="166" x="12" y="596"></rect><path class="bl" d="M12,630 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="95.0" y="619">preferencias_usuario</text><text class="tb" x="24" y="650">PK/FK usuario_id</text><text class="tm" x="24" y="669">tamano_texto</text><text class="tm" x="24" y="688">modo_oscuro</text><text class="tm" x="24" y="707">comandos_voz</text><text class="tm" x="24" y="726">leer_en_voz</text><text class="tm" x="24" y="745">notificaciones</text><rect class="box" height="137" rx="8" width="166" x="402" y="560"></rect><path class="bl" d="M402,594 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="485.0" y="583">lugares_guardados</text><text class="tb" x="414" y="614">PK id</text><text class="tb" x="414" y="633">FK usuario_id</text><text class="tm" x="414" y="652">nombre · categoria</text><text class="tm" x="414" y="671">direccion</text><text class="tm" x="414" y="690">latitud · longitud</text><rect class="box" height="118" rx="8" width="166" x="207" y="700"></rect><path class="bl" d="M207,734 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="290.0" y="723">actividades</text><text class="tb" x="219" y="754">PK id</text><text class="tb" x="219" y="773">FK usuario_id</text><text class="tm" x="219" y="792">accion</text><text class="tm" x="219" y="811">fecha</text><rect class="box" height="137" rx="8" width="166" x="597" y="700"></rect><path class="bl" d="M597,734 v-26 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v26 z"></path><text class="tw c" style="font-size:14px" x="680.0" y="723">codigos_otp</text><text class="tb" x="609" y="754">PK id</text><text class="tm" x="609" y="773">telefono (sin FK)</text><text class="tm" x="609" y="792">codigo_hash</text><text class="tm" x="609" y="811">expira · intentos</text><text class="tm" x="609" y="830">usado</text><text class="th" x="12" y="24">Modelo de datos (14 tablas · PK = llave primaria · FK = llave foránea · 1 a N)</text><text class="ts" x="12" y="872">Fuente: backend/models.py. Se muestran los campos principales. respuestas_usuario también apunta a</text><text class="ts" x="12" y="887">resultados_quiz, preguntas_quiz y respuestas_quiz; tutoriales y quizzes pueden guardar el usuario que los</text><text class="ts" x="12" y="902">creó (creado_por_id).</text></svg>
+<figcaption>Figura 9. Modelo de datos.</figcaption>
+</figure>
+<p>Muestra las 14 tablas de backend/models.py. Los pasos de los tutoriales y las preguntas del quiz siguen escritos en el frontend (hallazgo 5), y las tablas de preferencias y lugares guardados aún no las usa el frontend (hallazgo 6).</p>
+<h3 id="diccionario-de-datos">Diccionario de datos</h3>
+<p>Base de datos tecnoguia_db (MySQL), 14 tablas. Los campos y las llaves se verificaron contra backend/models.py; los tipos y las descripciones vienen del documento «TecnoGuía – Modelo de datos» del equipo. PK = llave primaria, FK = llave foránea, UQ = único.</p>
+<h3 id="tabla-usuarios">8.3.1 Tabla: usuarios</h3>
+<p>Personas registradas en TecnoGuía (adultos mayores y administradores).</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador único del usuario</td>
+</tr>
+<tr class="even">
+<td>nombre</td>
+<td>VARCHAR(120)</td>
+<td></td>
+<td>Nombre completo. Obligatorio</td>
+</tr>
+<tr class="odd">
+<td>correo</td>
+<td>VARCHAR(150)</td>
+<td>UQ</td>
+<td>Correo de acceso. Único, obligatorio, indexado</td>
+</tr>
+<tr class="even">
+<td>telefono</td>
+<td>VARCHAR(13)</td>
+<td>UQ</td>
+<td>Teléfono en formato +573XXXXXXXXX (validado por CHECK). Único, obligatorio</td>
+</tr>
+<tr class="odd">
+<td>contrasena_hash</td>
+<td>VARCHAR(255)</td>
+<td></td>
+<td>Contraseña cifrada. Obligatoria</td>
+</tr>
+<tr class="even">
+<td>rol</td>
+<td>VARCHAR(20)</td>
+<td></td>
+<td>Valores permitidos: ‘usuario’ o ‘admin’. Por defecto ‘usuario’</td>
+</tr>
+<tr class="odd">
+<td>estado</td>
+<td>VARCHAR(20)</td>
+<td></td>
+<td>Valores permitidos: ‘activo’ o ‘inactivo’. Por defecto ‘activo’</td>
+</tr>
+<tr class="even">
+<td>fecha_registro</td>
+<td>DATETIME</td>
+<td></td>
+<td>Se asigna automáticamente al registrarse</td>
+</tr>
+<tr class="odd">
+<td>codigo_hash</td>
+<td>VARCHAR(64)</td>
+<td></td>
+<td>Opcional. Columna agregada con ALTER TABLE</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-preferencias_usuario">8.3.2 Tabla: preferencias_usuario</h3>
+<p>Preferencias de accesibilidad de cada usuario (relación 1 a 1 con usuarios).</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>usuario_id</td>
+<td>INT</td>
+<td>PK, FK</td>
+<td>Usuario dueño de las preferencias. Borrado en cascada</td>
+</tr>
+<tr class="even">
+<td>tamano_texto</td>
+<td>INT</td>
+<td></td>
+<td>Tamaño de texto entre 50 y 200. Por defecto 100</td>
+</tr>
+<tr class="odd">
+<td>modo_oscuro</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Modo oscuro activado (1 = sí). Por defecto 0</td>
+</tr>
+<tr class="even">
+<td>comandos_voz</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Comandos de voz activados. Por defecto 1</td>
+</tr>
+<tr class="odd">
+<td>leer_en_voz</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Lectura en voz alta activada. Por defecto 0</td>
+</tr>
+<tr class="even">
+<td>notificaciones</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Notificaciones activadas. Por defecto 0</td>
+</tr>
+<tr class="odd">
+<td>fecha_actualizacion</td>
+<td>DATETIME</td>
+<td></td>
+<td>Se asigna al crear y se actualiza en cada cambio</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-actividades">8.3.3 Tabla: actividades</h3>
+<p>Registro de acciones realizadas dentro de la plataforma.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador de la actividad</td>
+</tr>
+<tr class="even">
+<td>usuario_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Usuario que realizó la acción. Obligatorio, indexado. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>accion</td>
+<td>VARCHAR(255)</td>
+<td></td>
+<td>Descripción de la acción. Obligatoria</td>
+</tr>
+<tr class="even">
+<td>fecha</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha y hora de la acción. Automática, indexada</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-tutoriales">8.3.4 Tabla: tutoriales</h3>
+<p>Tutoriales de alfabetización digital.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del tutorial</td>
+</tr>
+<tr class="even">
+<td>slug</td>
+<td>VARCHAR(80)</td>
+<td>UQ</td>
+<td>Identificador amigable para URL. Único, obligatorio</td>
+</tr>
+<tr class="odd">
+<td>titulo</td>
+<td>VARCHAR(150)</td>
+<td></td>
+<td>Título del tutorial. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>red</td>
+<td>VARCHAR(50)</td>
+<td></td>
+<td>Red o aplicación del tutorial. Obligatoria. Por defecto ‘General’</td>
+</tr>
+<tr class="odd">
+<td>descripcion</td>
+<td>TEXT</td>
+<td></td>
+<td>Descripción completa. Opcional</td>
+</tr>
+<tr class="even">
+<td>icono</td>
+<td>VARCHAR(50)</td>
+<td></td>
+<td>Nombre o ruta del ícono. Opcional</td>
+</tr>
+<tr class="odd">
+<td>duracion</td>
+<td>VARCHAR(30)</td>
+<td></td>
+<td>Duración aproximada. Opcional</td>
+</tr>
+<tr class="even">
+<td>resumen</td>
+<td>TEXT</td>
+<td></td>
+<td>Resumen corto. Opcional</td>
+</tr>
+<tr class="odd">
+<td>seguridad</td>
+<td>TEXT</td>
+<td></td>
+<td>Recomendaciones de seguridad. Opcional</td>
+</tr>
+<tr class="even">
+<td>orden</td>
+<td>INT</td>
+<td></td>
+<td>Posición en la lista. Por defecto 0, indexada</td>
+</tr>
+<tr class="odd">
+<td>publicado</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Publicado (1 = sí). Por defecto 1</td>
+</tr>
+<tr class="even">
+<td>creado_por_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Usuario que creó el tutorial. Opcional; si se borra el usuario queda en NULL</td>
+</tr>
+<tr class="odd">
+<td>fecha_creacion</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha de creación. Automática</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-pasos_tutorial">8.3.5 Tabla: pasos_tutorial</h3>
+<p>Pasos ordenados de cada tutorial.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del paso</td>
+</tr>
+<tr class="even">
+<td>tutorial_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Tutorial al que pertenece. Obligatorio. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>numero</td>
+<td>INT</td>
+<td></td>
+<td>Número del paso. Obligatorio, único junto con tutorial_id</td>
+</tr>
+<tr class="even">
+<td>texto</td>
+<td>TEXT</td>
+<td></td>
+<td>Explicación del paso. Obligatoria</td>
+</tr>
+<tr class="odd">
+<td>practica</td>
+<td>TEXT</td>
+<td></td>
+<td>Ejercicio práctico del paso. Obligatorio</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-progreso_usuario">8.3.6 Tabla: progreso_usuario</h3>
+<p>Avance de cada usuario en cada tutorial.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del registro de progreso</td>
+</tr>
+<tr class="even">
+<td>usuario_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Usuario que avanza. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>tutorial_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Tutorial en curso. Borrado en cascada. Único junto con usuario_id</td>
+</tr>
+<tr class="even">
+<td>estado</td>
+<td>VARCHAR(20)</td>
+<td></td>
+<td>Valores permitidos: ‘no_iniciado’, ‘en_progreso’, ‘completado’. Por defecto ‘no_iniciado’</td>
+</tr>
+<tr class="odd">
+<td>porcentaje</td>
+<td>INT</td>
+<td></td>
+<td>Avance entre 0 y 100. Por defecto 0</td>
+</tr>
+<tr class="even">
+<td>puntaje</td>
+<td>INT</td>
+<td></td>
+<td>Puntaje obtenido. Opcional</td>
+</tr>
+<tr class="odd">
+<td>fecha_actualizacion</td>
+<td>DATETIME</td>
+<td></td>
+<td>Se actualiza automáticamente en cada cambio</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-quizzes">8.3.7 Tabla: quizzes</h3>
+<p>Cuestionarios o evaluaciones sobre temas digitales.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del quiz</td>
+</tr>
+<tr class="even">
+<td>slug</td>
+<td>VARCHAR(50)</td>
+<td>UQ</td>
+<td>Identificador amigable para URL. Único, obligatorio</td>
+</tr>
+<tr class="odd">
+<td>titulo</td>
+<td>VARCHAR(150)</td>
+<td></td>
+<td>Título del quiz. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>descripcion</td>
+<td>TEXT</td>
+<td></td>
+<td>Descripción del quiz. Opcional</td>
+</tr>
+<tr class="odd">
+<td>publicado</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Publicado (1 = sí). Por defecto 1</td>
+</tr>
+<tr class="even">
+<td>creado_por_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Usuario administrador que creó el quiz. Opcional; si se borra el usuario queda en NULL</td>
+</tr>
+<tr class="odd">
+<td>fecha_creacion</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha de creación. Automática</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-preguntas_quiz">8.3.8 Tabla: preguntas_quiz</h3>
+<p>Preguntas que pertenecen a un quiz.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador de la pregunta</td>
+</tr>
+<tr class="even">
+<td>quiz_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Quiz al que pertenece. Obligatorio. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>tema</td>
+<td>VARCHAR(50)</td>
+<td></td>
+<td>Tema de la pregunta. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>orden</td>
+<td>INT</td>
+<td></td>
+<td>Posición dentro del quiz. Por defecto 0, único junto con quiz_id</td>
+</tr>
+<tr class="odd">
+<td>texto</td>
+<td>TEXT</td>
+<td></td>
+<td>Enunciado de la pregunta. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>explicacion</td>
+<td>TEXT</td>
+<td></td>
+<td>Explicación de la respuesta correcta. Obligatoria</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-respuestas_quiz">8.3.9 Tabla: respuestas_quiz</h3>
+<p>Opciones de respuesta de cada pregunta.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador de la opción</td>
+</tr>
+<tr class="even">
+<td>pregunta_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Pregunta a la que pertenece. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>texto</td>
+<td>VARCHAR(255)</td>
+<td></td>
+<td>Texto de la opción. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>es_correcta</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Es la respuesta correcta (1 = sí). Por defecto 0</td>
+</tr>
+<tr class="odd">
+<td>orden</td>
+<td>INT</td>
+<td></td>
+<td>Posición de la opción. Por defecto 0, único junto con pregunta_id</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-resultados_quiz">8.3.10 Tabla: resultados_quiz</h3>
+<p>Resultado final de un usuario al presentar un quiz.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del resultado</td>
+</tr>
+<tr class="even">
+<td>usuario_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Usuario que presentó el quiz. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>quiz_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Quiz presentado. Borrado en cascada</td>
+</tr>
+<tr class="even">
+<td>puntaje</td>
+<td>INT</td>
+<td></td>
+<td>Respuestas correctas. Entre 0 y total_preguntas</td>
+</tr>
+<tr class="odd">
+<td>total_preguntas</td>
+<td>INT</td>
+<td></td>
+<td>Total de preguntas del intento. Por defecto 0</td>
+</tr>
+<tr class="even">
+<td>porcentaje</td>
+<td>INT</td>
+<td></td>
+<td>Porcentaje de aciertos. Entre 0 y 100</td>
+</tr>
+<tr class="odd">
+<td>fecha</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha y hora del intento. Automática</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-respuestas_usuario">8.3.11 Tabla: respuestas_usuario</h3>
+<p>Respuesta dada por el usuario a cada pregunta de un intento.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador de la respuesta</td>
+</tr>
+<tr class="even">
+<td>resultado_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Intento al que pertenece. Borrado en cascada. Único junto con pregunta_id</td>
+</tr>
+<tr class="odd">
+<td>pregunta_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Pregunta respondida. Borrado en cascada</td>
+</tr>
+<tr class="even">
+<td>respuesta_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Opción elegida. Opcional; si se borra la opción queda en NULL</td>
+</tr>
+<tr class="odd">
+<td>es_correcta</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Obligatorio. Se copia al responder para conservar el historial</td>
+</tr>
+<tr class="even">
+<td>fecha</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha y hora de la respuesta. Automática</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-lugares_guardados">8.3.12 Tabla: lugares_guardados</h3>
+<p>Lugares de interés guardados por el usuario.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del lugar</td>
+</tr>
+<tr class="even">
+<td>usuario_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Usuario que guardó el lugar. Obligatorio, indexado. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>nombre</td>
+<td>VARCHAR(150)</td>
+<td></td>
+<td>Nombre del lugar. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>categoria</td>
+<td>VARCHAR(50)</td>
+<td></td>
+<td>Tipo de lugar. Opcional</td>
+</tr>
+<tr class="odd">
+<td>direccion</td>
+<td>VARCHAR(255)</td>
+<td></td>
+<td>Dirección. Opcional</td>
+</tr>
+<tr class="even">
+<td>latitud</td>
+<td>DECIMAL(9,6)</td>
+<td></td>
+<td>Obligatoria. Entre -90 y 90</td>
+</tr>
+<tr class="odd">
+<td>longitud</td>
+<td>DECIMAL(9,6)</td>
+<td></td>
+<td>Obligatoria. Entre -180 y 180</td>
+</tr>
+<tr class="even">
+<td>fecha_creacion</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha en que se guardó. Automática</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-contactos_emergencia">8.3.13 Tabla: contactos_emergencia</h3>
+<p>Contactos configurados por el usuario para emergencias.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del contacto</td>
+</tr>
+<tr class="even">
+<td>usuario_id</td>
+<td>INT</td>
+<td>FK</td>
+<td>Usuario dueño del contacto. Obligatorio, indexado. Borrado en cascada</td>
+</tr>
+<tr class="odd">
+<td>nombre</td>
+<td>VARCHAR(120)</td>
+<td></td>
+<td>Nombre del contacto. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>telefono</td>
+<td>VARCHAR(30)</td>
+<td></td>
+<td>Teléfono del contacto. Obligatorio</td>
+</tr>
+<tr class="odd">
+<td>parentesco</td>
+<td>VARCHAR(50)</td>
+<td></td>
+<td>Relación con el usuario. Obligatoria. Por defecto ‘Familiar’</td>
+</tr>
+<tr class="even">
+<td>fecha_creacion</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha de creación. Automática</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tabla-codigos_otp">8.3.14 Tabla: codigos_otp</h3>
+<p>Códigos de un solo uso enviados por SMS. No tiene llave foránea hacia usuarios.</p>
+<div class="tablewrap"><table>
+
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Tipo de dato</th>
+<th>Llave</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>id</td>
+<td>INT</td>
+<td>PK</td>
+<td>Identificador del código</td>
+</tr>
+<tr class="even">
+<td>telefono</td>
+<td>VARCHAR(13)</td>
+<td></td>
+<td>Teléfono al que se envió. Obligatorio, indexado</td>
+</tr>
+<tr class="odd">
+<td>codigo_hash</td>
+<td>VARCHAR(64)</td>
+<td></td>
+<td>Código cifrado. Obligatorio</td>
+</tr>
+<tr class="even">
+<td>creado</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha de generación. Automática</td>
+</tr>
+<tr class="odd">
+<td>expira</td>
+<td>DATETIME</td>
+<td></td>
+<td>Fecha de vencimiento. Obligatoria, indexada</td>
+</tr>
+<tr class="even">
+<td>intentos</td>
+<td>INT</td>
+<td></td>
+<td>Intentos de validación. Por defecto 0</td>
+</tr>
+<tr class="odd">
+<td>usado</td>
+<td>TINYINT(1)</td>
+<td></td>
+<td>Ya fue usado (1 = sí). Por defecto 0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="relaciones-entre-tablas">8.3.15 Relaciones entre tablas</h3>
+<p>Son 16 relaciones. «0..1 a N» significa que la llave foránea es opcional.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr class="header">
+<th>Tabla origen</th>
+<th>Cardinalidad</th>
+<th>Tabla destino</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>usuarios</td>
+<td>1 a 1</td>
+<td>preferencias_usuario</td>
+<td>tiene</td>
+</tr>
+<tr class="even">
+<td>usuarios</td>
+<td>1 a N</td>
+<td>actividades</td>
+<td>registra</td>
+</tr>
+<tr class="odd">
+<td>usuarios</td>
+<td>1 a N</td>
+<td>progreso_usuario</td>
+<td>avanza</td>
+</tr>
+<tr class="even">
+<td>tutoriales</td>
+<td>1 a N</td>
+<td>progreso_usuario</td>
+<td>tiene avance de</td>
+</tr>
+<tr class="odd">
+<td>tutoriales</td>
+<td>1 a N</td>
+<td>pasos_tutorial</td>
+<td>tiene pasos</td>
+</tr>
+<tr class="even">
+<td>usuarios</td>
+<td>0..1 a N</td>
+<td>tutoriales</td>
+<td>crea</td>
+</tr>
+<tr class="odd">
+<td>usuarios</td>
+<td>1 a N</td>
+<td>lugares_guardados</td>
+<td>guarda</td>
+</tr>
+<tr class="even">
+<td>usuarios</td>
+<td>1 a N</td>
+<td>contactos_emergencia</td>
+<td>configura</td>
+</tr>
+<tr class="odd">
+<td>usuarios</td>
+<td>0..1 a N</td>
+<td>quizzes</td>
+<td>crea</td>
+</tr>
+<tr class="even">
+<td>usuarios</td>
+<td>1 a N</td>
+<td>resultados_quiz</td>
+<td>obtiene</td>
+</tr>
+<tr class="odd">
+<td>quizzes</td>
+<td>1 a N</td>
+<td>resultados_quiz</td>
+<td>se evalúa en</td>
+</tr>
+<tr class="even">
+<td>quizzes</td>
+<td>1 a N</td>
+<td>preguntas_quiz</td>
+<td>contiene</td>
+</tr>
+<tr class="odd">
+<td>preguntas_quiz</td>
+<td>1 a N</td>
+<td>respuestas_quiz</td>
+<td>tiene opciones</td>
+</tr>
+<tr class="even">
+<td>resultados_quiz</td>
+<td>1 a N</td>
+<td>respuestas_usuario</td>
+<td>detalla</td>
+</tr>
+<tr class="odd">
+<td>preguntas_quiz</td>
+<td>1 a N</td>
+<td>respuestas_usuario</td>
+<td>es respondida en</td>
+</tr>
+<tr class="even">
+<td>respuestas_quiz</td>
+<td>0..1 a N</td>
+<td>respuestas_usuario</td>
+<td>es elegida en</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="secuencia-recuperar-la-contraseña-con-código-sms">8.4 Secuencia: recuperar la contraseña con código SMS</h2>
+<figure class="diagram" id="fig-secuencia">
+<svg aria-labelledby="tSecuenciaderecuperac dSecuenciaderecuperac" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 660" xmlns="http://www.w3.org/2000/svg"><title id="tSecuenciaderecuperac">Secuencia de recuperación de contraseña con código SMS</title><desc id="dSecuenciaderecuperac">El usuario pide un código; la API lo genera, lo guarda con hash y lo envía por Twilio; el usuario lo escribe, la API lo valida y entrega un token de 15 minutos con el que cambia la contraseña.</desc><defs><marker id="arSecuenciaderecuperac" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbSecuenciaderecuperac" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><rect class="bl" height="36" rx="8" width="132" x="4" y="14"></rect><text class="tw c" style="font-size:14px" x="70" y="37">Usuario</text><line class="grid" stroke-dasharray="5 5" x1="70" x2="70" y1="50" y2="610"></line><rect class="bl" height="36" rx="8" width="132" x="169" y="14"></rect><text class="tw c" style="font-size:14px" x="235" y="37">Frontend React</text><line class="grid" stroke-dasharray="5 5" x1="235" x2="235" y1="50" y2="610"></line><rect class="bl" height="36" rx="8" width="132" x="334" y="14"></rect><text class="tw c" style="font-size:14px" x="400" y="37">API FastAPI</text><line class="grid" stroke-dasharray="5 5" x1="400" x2="400" y1="50" y2="610"></line><rect class="bl" height="36" rx="8" width="132" x="499" y="14"></rect><text class="tw c" style="font-size:14px" x="565" y="37">Base de datos</text><line class="grid" stroke-dasharray="5 5" x1="565" x2="565" y1="50" y2="610"></line><rect class="bl" height="36" rx="8" width="132" x="654" y="14"></rect><text class="tw c" style="font-size:14px" x="720" y="37">Twilio (SMS)</text><line class="grid" stroke-dasharray="5 5" x1="720" x2="720" y1="50" y2="610"></line><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="70" x2="235" y1="84" y2="84"></line><text class="tm c" x="152.5" y="77">1. Escribe su celular</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="235" x2="400" y1="118" y2="118"></line><text class="tm c" x="317.5" y="111">2. Pedir código (recuperar/telefono/solicitar)</text><path class="ln" d="M400,152 h46 v18 h-46" marker-end="url(#arSecuenciaderecuperac)"></path><text class="tm" x="456" y="160">3. Genera 6 dígitos</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="400" x2="565" y1="196" y2="196"></line><text class="tm c" x="482.5" y="189">4. Guarda el código con hash</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="400" x2="720" y1="230" y2="230"></line><text class="tm c" x="560.0" y="223">5. Envía el SMS (vence en 5 min)</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" stroke-dasharray="6 4" x1="720" x2="70" y1="264" y2="264"></line><text class="tm c" x="395.0" y="257">6. Llega el mensaje con el código</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="70" x2="235" y1="310" y2="310"></line><text class="tm c" x="152.5" y="303">7. Escribe el código</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="235" x2="400" y1="344" y2="344"></line><text class="tm c" x="317.5" y="337">8. Verificar código (recuperar/telefono/verificar)</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="400" x2="565" y1="378" y2="378"></line><text class="tm c" x="482.5" y="371">9. Valida hash, intentos y vigencia</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" stroke-dasharray="6 4" x1="565" x2="400" y1="412" y2="412"></line><text class="tm c" x="482.5" y="405">10. Marca el código como usado</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" stroke-dasharray="6 4" x1="400" x2="235" y1="446" y2="446"></line><text class="tm c" x="317.5" y="439">11. Entrega token de recuperación (15 min)</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="235" x2="400" y1="490" y2="490"></line><text class="tm c" x="317.5" y="483">12. Nueva contraseña (recuperar/restablecer)</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" x1="400" x2="565" y1="524" y2="524"></line><text class="tm c" x="482.5" y="517">13. Guarda el nuevo hash de la contraseña</text><line class="ln" marker-end="url(#arSecuenciaderecuperac)" stroke-dasharray="6 4" x1="400" x2="235" y1="558" y2="558"></line><text class="tm c" x="317.5" y="551">14. Contraseña actualizada</text><rect class="ors" height="44" rx="8" width="230" x="560" y="566"></rect><text class="ts c" x="675" y="586">Límites: 1 pedido por 60 s</text><text class="ts c" x="675" y="602">y máximo 5 intentos (RNF-08)</text><text class="ts" x="12" y="636">Fuente: CU-04 y RF-08/RF-09 (app.py). La respuesta del paso 2 es siempre la misma, exista o no la cuenta.</text></svg>
+<figcaption>Figura 10. Secuencia del caso de uso CU-04.</figcaption>
+</figure>
+<p>Muestra el orden de los mensajes entre el usuario, el frontend, la API, la base de datos y Twilio, con los límites de seguridad (60 segundos entre pedidos, 5 minutos de vigencia y 5 intentos). Es el único flujo de códigos SMS que está implementado.</p>
+<h2 id="fases-de-la-metodología-en-cascada">8.5 Fases de la metodología en Cascada</h2>
+<figure class="diagram" id="fig-cascada">
+<svg aria-labelledby="tFasesdelametodología dFasesdelametodología" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 378" xmlns="http://www.w3.org/2000/svg"><title id="tFasesdelametodología">Fases de la metodología en Cascada</title><desc id="dFasesdelametodología">Cinco fases: requisitos hecho; diseño parcial; implementación en curso; pruebas y despliegue pendientes.</desc><defs><marker id="arFasesdelametodología" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbFasesdelametodología" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><text class="th" x="16" y="26">Metodología en Cascada (RNF-29)</text><rect class="box" height="134" rx="12" width="144" x="14" y="52"></rect><rect class="bl" height="44" rx="12" width="144" x="14" y="52"></rect><rect class="bl" height="14" width="144" x="14" y="82"></rect><text class="tw c" style="font-size:14px" x="86.0" y="80">1 · Requisitos</text><text class="t c" x="86.0" y="120">Este documento</text><text class="t c" x="86.0" y="139">RF, RNF, CU, HU</text><rect class="gr" height="28" rx="14" width="96" x="38" y="146"></rect><text class="c" style="fill:#fff;font:700 14px var(--font)" x="86.0" y="165">Hecho</text><rect class="box" height="134" rx="12" width="144" x="168" y="84"></rect><rect class="bl" height="44" rx="12" width="144" x="168" y="84"></rect><rect class="bl" height="14" width="144" x="168" y="114"></rect><text class="tw c" style="font-size:14px" x="240.0" y="112">2 · Diseño</text><text class="t c" x="240.0" y="152">Arquitectura y</text><text class="t c" x="240.0" y="171">modelo de datos</text><rect class="or" height="28" rx="14" width="96" x="192" y="178"></rect><text class="c" style="fill:#14233b;font:700 14px var(--font)" x="240.0" y="197">Parcial</text><rect class="box" height="134" rx="12" width="144" x="322" y="116"></rect><rect class="bl" height="44" rx="12" width="144" x="322" y="116"></rect><rect class="bl" height="14" width="144" x="322" y="146"></rect><text class="tw c" style="font-size:14px" x="394.0" y="144">3 · Implementación</text><text class="t c" x="394.0" y="184">React + FastAPI</text><text class="t c" x="394.0" y="203">53 RF listos</text><rect class="or" height="28" rx="14" width="96" x="346" y="210"></rect><text class="c" style="fill:#14233b;font:700 14px var(--font)" x="394.0" y="229">En curso</text><rect class="box" height="134" rx="12" width="144" x="476" y="148"></rect><rect class="bl" height="44" rx="12" width="144" x="476" y="148"></rect><rect class="bl" height="14" width="144" x="476" y="178"></rect><text class="tw c" style="font-size:14px" x="548.0" y="176">4 · Pruebas</text><text class="t c" x="548.0" y="216">Usabilidad con</text><text class="t c" x="548.0" y="235">adultos mayores</text><rect class="rd" height="28" rx="14" width="96" x="500" y="242"></rect><text class="c" style="fill:#fff;font:700 14px var(--font)" x="548.0" y="261">Pendiente</text><rect class="box" height="134" rx="12" width="144" x="630" y="180"></rect><rect class="bl" height="44" rx="12" width="144" x="630" y="180"></rect><rect class="bl" height="14" width="144" x="630" y="210"></rect><text class="tw c" style="font-size:14px" x="702.0" y="208">5 · Despliegue</text><text class="t c" x="702.0" y="248">Google Cloud,</text><text class="t c" x="702.0" y="267">HTTPS</text><rect class="rd" height="28" rx="14" width="96" x="654" y="274"></rect><text class="c" style="fill:#fff;font:700 14px var(--font)" x="702.0" y="293">Pendiente</text><text class="ts" x="16" y="340">Estados según el documento: RNF-29 «En curso»; RF-66 y RNF-28 «Pendiente». «Parcial» = existe código y falta</text><text class="ts" x="16" y="355">cerrar los hallazgos de la sección 7.</text></svg>
+<figcaption>Figura 11. Estado de las fases del proyecto.</figcaption>
+</figure>
+<p>Ubica el avance en las cinco fases del RNF-29. Lo pendiente es lo que más pesa para la entrega: pruebas de usabilidad con adultos mayores (RF-66) y despliegue en Google Cloud (RNF-28).</p>
+<h2 id="estado-de-los-requisitos-funcionales">8.6 Estado de los requisitos funcionales</h2>
+<figure class="diagram" id="fig-estado">
+<svg aria-labelledby="tEstadodeimplementaci dEstadodeimplementaci" preserveaspectratio="xMidYMid meet" role="img" viewbox="0 0 800 416" xmlns="http://www.w3.org/2000/svg"><title id="tEstadodeimplementaci">Estado de implementación de los requisitos funcionales</title><desc id="dEstadodeimplementaci">De 66 requisitos funcionales, 53 están implementados, 6 parciales y 7 pendientes.</desc><defs><marker id="arEstadodeimplementaci" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path></marker><marker id="arbEstadodeimplementaci" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)"></path></marker></defs><text class="th" x="20" y="28">Estado de los 66 requisitos funcionales</text><path d="M190.0,105.0 A100,100 0 1 1 95.1,173.4" fill="none" stroke="var(--green)" stroke-width="42"></path><path d="M95.5,172.3 A100,100 0 0 1 127.2,127.1" fill="none" stroke="var(--org)" stroke-width="42"></path><path d="M128.2,126.4 A100,100 0 0 1 188.8,105.0" fill="none" stroke="var(--red)" stroke-width="42"></path><text class="tbig c" x="190" y="211">66</text><text class="tm c" x="190" y="233">requisitos</text><rect fill="var(--green)" height="18" rx="4" width="18" x="350" y="120"></rect><text class="tb" x="380" y="135">Implementado: 53</text><text class="tm" x="520" y="135">(80 %)</text><rect fill="var(--org)" height="18" rx="4" width="18" x="350" y="170"></rect><text class="tb" x="380" y="185">Parcial: 6</text><text class="tm" x="520" y="185">(9 %)</text><rect fill="var(--red)" height="18" rx="4" width="18" x="350" y="220"></rect><text class="tb" x="380" y="235">Pendiente: 7</text><text class="tm" x="520" y="235">(11 %)</text><text class="tb" x="350" y="292">Prioridad MoSCoW</text><rect class="bl" height="28" rx="6" width="204.06060606060606" x="350" y="304"></rect><text class="tw c" x="452.030303030303" y="323">34</text><text class="tm c" x="452.030303030303" y="350">Must</text><rect class="or" height="28" rx="6" width="113.15151515151516" x="556.060606060606" y="304"></rect><text class="otext c" x="612.6363636363636" y="323">19</text><text class="tm c" x="612.6363636363636" y="350">Should</text><rect class="mu" height="28" rx="6" width="76.78787878787878" x="671.2121212121211" y="304"></rect><text class="otext c" x="709.6060606060605" y="323">13</text><text class="tm c" x="709.6060606060605" y="350">Could</text><text class="ts" x="20" y="375">Calculado a partir de las tablas de la sección 2 y de «Requisitos adicionales» (RF-01 a RF-66) de este</text><text class="ts" x="20" y="390">documento.</text></svg>
+<figcaption>Figura 12. Estado y prioridad de los requisitos funcionales.</figcaption>
+</figure>
+<p>De los 66 requisitos funcionales, <strong>53 están implementados (80 %)</strong>, 6 son parciales y 7 están pendientes. Los 34 requisitos Must son la base del producto; los que aún no están completos son RF-27, RF-61 (ver la sección 7).</p>
+<h1 id="fuentes-y-notas-de-verificación">9. Fuentes y notas de verificación</h1>
+<h2 id="fuentes-consultadas">9.1 Fuentes consultadas</h2>
+<p><strong>Colombia</strong></p>
+<ul>
+<li>DANE. Boletín técnico ENTIC Hogares 2024 (1 de agosto de 2025): <a href="https://www.dane.gov.co/files/operaciones/ENTIC/bol-ENTICHogares-2024.pdf">bol-ENTICHogares-2024.pdf</a>. Uso de internet 79,3 %, hogares con internet 65,6 %.</li>
+<li>DANE. Boletín técnico ECV 2024 (24 de abril de 2025): <a href="https://www.dane.gov.co/files/operaciones/ECV/bol-ECV-2024.pdf">bol-ECV-2024.pdf</a>. Hogares con internet 65,6 %; no publica uso por edad.</li>
+<li>DANE. Nota estadística «Personas mayores en Colombia: hacia la inclusión y la participación» (2022): <a href="https://www.dane.gov.co/files/investigaciones/notas-estadisticas/oct-2022-nota-estadistica-personas-mayores-en-colombia.pdf">oct-2022-nota-estadistica-personas-mayores-en-colombia.pdf</a>. Población 60+, analfabetismo, uso de internet (ECV 2020).</li>
+<li>Colprensa en El País (31 de diciembre de 2025): <a href="https://www.elpais.com.co/colombia/cibercrimen-en-colombia-cierra-2025-con-13-mil-casos-alerta-por-modalidades-de-fraude-3146.html">Cibercrimen en Colombia cierra 2025 con 13 mil casos</a>. Balance de la Dijín y el Centro Cibernético Policial.</li>
+<li>Marketing4eCommerce (diciembre de 2025), con datos del Centro Cibernético Policial y Noticias RCN: <a href="https://marketing4ecommerce.co/fraudes-digitales-colombia-denuncias-por-estafa/">Colombia presentó más de 64 mil denuncias por fraudes digitales</a>.</li>
+</ul>
+<p><strong>Internacional</strong></p>
+<ul>
+<li>FBI, IC3. <a href="https://www.fbi.gov/news/stories/elder-fraud-in-focus">Elder Fraud, in Focus</a> (cifras 2023) e <a href="https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf">Informe anual IC3 2024</a>.</li>
+<li>AARP. <a href="https://www.aarp.org/money/scams-fraud/fbi-report-fraud-2024/">Cobertura del informe del FBI 2024</a> (cifras de mayores de 60 en 2024).</li>
+<li>W3C. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding SC 1.4.3 Contrast (Minimum)</a>.</li>
+<li>Google Cloud. <a href="https://cloud.google.com/run/sla">Cloud Run Service Level Agreement</a>.</li>
+</ul>
+<h2 id="notas-de-verificación">9.2 Notas de verificación</h2>
+<ul>
+<li>Las cifras de <strong>personas mayores</strong> (uso de internet, razones y actividades) son de la ECV 2020 porque es el último dato por edad que se pudo comprobar en fuentes oficiales. Los datos de 2024 solo están por total, zona y departamento.</li>
+<li>Las cifras del <strong>FBI de 2024</strong> son aproximadas porque se tomaron de una fuente secundaria (AARP). Las de 2023 vienen de la publicación del FBI.</li>
+<li>Los valores de la tabla de <strong>contraste</strong> se calcularon con la fórmula de luminancia relativa de WCAG 2.2 y los colores de tokens.css. No se revisó en qué pantallas se usa cada combinación.</li>
+<li>El <strong>modelo de datos</strong> (figura 9) y su diccionario, la arquitectura (figura 7) y la secuencia (figura 10) se tomaron del código del repositorio (commit 3790d54).</li>
+<li>Los conteos de la figura 12 se calcularon de las tablas de requisitos de este mismo documento.</li>
+<li>El estado «Implementado» significa que el código tiene la función de punta a punta; no se ejecutó la aplicación ni se probó con credenciales reales de Twilio, OpenAI o Botpress.</li>
+</ul>
+
+  </main>
+</div>
+
+<footer>TecnoGuía · Documentación v4.1 final · Cifras con año y fuente en la sección 9. Los datos de personas mayores son de 2020 (último dato por edad verificable).</footer>
+<button class="iconbtn" id="top" aria-label="Volver arriba"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span class="lbl">Arriba</span></button>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var s=localStorage.getItem('tg-theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur) cur=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    var next=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('tg-theme',next);}catch(e){}
+  });
+  var side=document.getElementById('side'), mb=document.getElementById('menubtn');
+  mb.addEventListener('click',function(){var o=side.classList.toggle('open'); mb.setAttribute('aria-expanded',o);});
+  side.addEventListener('click',function(e){ if(e.target.tagName==='A') {side.classList.remove('open'); mb.setAttribute('aria-expanded','false');}});
+
+  // índice activo
+  var links=[].slice.call(side.querySelectorAll('a')), map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var heads=[].slice.call(document.querySelectorAll('main h1[id], main h2[id]'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('active')}); var a=map[e.target.id]; if(a){a.classList.add('active'); a.scrollIntoView({block:'nearest'});} } });
+    },{rootMargin:'-90px 0px -70% 0px'});
+    heads.forEach(function(h){io.observe(h)});
+  }
+  // volver arriba
+  var top=document.getElementById('top');
+  addEventListener('scroll',function(){top.classList.toggle('show',scrollY>900)},{passive:true});
+  top.addEventListener('click',function(){scrollTo({top:0})});
+
+  // buscador: filtra filas de tablas y tarjetas
+  var q=document.getElementById('q');
+  var rows=[].slice.call(document.querySelectorAll('main tbody tr')), cards=[].slice.call(document.querySelectorAll('main .story'));
+  q.addEventListener('input',function(){
+    var t=q.value.trim().toLowerCase();
+    rows.forEach(function(r){r.classList.toggle('hide', t && r.textContent.toLowerCase().indexOf(t)<0)});
+    cards.forEach(function(c){c.classList.toggle('hide', t && c.textContent.toLowerCase().indexOf(t)<0)});
+  });
+})();
+</script>
+</body>
+</html>
